@@ -25,8 +25,8 @@ class EmailValidateResponse(UniversalBaseModel):
         bool, FieldMetadata(alias="validSyntax"), pydantic.Field(alias="validSyntax")
     ]
     domain: EmailValidateResponseDomain
-    account: EmailValidateResponseAccount
-    dns: EmailValidateResponseDns
+    account: typing.Optional[EmailValidateResponseAccount] = None
+    dns: typing.Optional[EmailValidateResponseDns] = None
     ip: typing.Optional[str] = None
     address: typing.Optional[EmailValidateResponseAddress] = None
 

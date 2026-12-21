@@ -31,7 +31,7 @@ class IbanValidateResponseBankData(UniversalBaseModel):
     Branch code extracted from IBAN for some countries.
     """
 
-    country: str = pydantic.Field()
+    country: typing.Optional[str] = pydantic.Field(default=None)
     """
     Country name extracted from IBAN.
     """
@@ -56,7 +56,7 @@ class IbanValidateResponseBankData(UniversalBaseModel):
     Account number extracted from IBAN
     """
 
-    sepa: bool = pydantic.Field()
+    sepa: typing.Optional[bool] = pydantic.Field(default=None)
     """
     Indicates whether given IBAN country supports Single Euro Payments Area (SEPA)
     """

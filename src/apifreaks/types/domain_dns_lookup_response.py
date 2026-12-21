@@ -47,8 +47,10 @@ class DomainDnsLookupResponse(UniversalBaseModel):
     """
 
     dns_types: typing_extensions.Annotated[
-        DomainDnsLookupResponseDnsTypes, FieldMetadata(alias="dnsTypes"), pydantic.Field(alias="dnsTypes")
-    ]
+        typing.Optional[DomainDnsLookupResponseDnsTypes],
+        FieldMetadata(alias="dnsTypes"),
+        pydantic.Field(alias="dnsTypes"),
+    ] = None
     dns_records: typing_extensions.Annotated[
         typing.List[DomainDnsLookupResponseDnsRecordsItem],
         FieldMetadata(alias="dnsRecords"),

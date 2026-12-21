@@ -11,16 +11,16 @@ from ..core.serialization import FieldMetadata
 
 class AsnWhoisLookupResponseParsedWhoisResponseAutNumsItem(UniversalBaseModel):
     aut_num: str
-    as_handle: str
-    as_name: str
+    as_handle: typing.Optional[str] = None
+    as_name: typing.Optional[str] = None
     tech_contacts: typing.List[str]
-    abuse_contacts: typing.List[str]
-    date_created: dt.date
-    date_updated: dt.date
+    abuse_contacts: typing.Optional[typing.List[str]] = None
+    date_created: typing.Optional[dt.date] = None
+    date_updated: typing.Optional[dt.date] = None
     source: str
-    description: typing.Optional[str] = None
+    description: typing.Optional[typing.List[str]] = None
     country: typing.Optional[str] = None
-    status: typing.Optional[typing.List[str]] = None
+    status: typing.Optional[str] = None
     member_of: typing.Optional[typing.List[str]] = None
     import_via: typing.Optional[typing.List[str]] = None
     import_: typing_extensions.Annotated[

@@ -22,9 +22,9 @@ class AsnWhoisLookupResponseParsedWhoisResponse(UniversalBaseModel):
     status: bool
     whois_server: str
     aut_nums: typing.List[AsnWhoisLookupResponseParsedWhoisResponseAutNumsItem]
-    organization: AsnWhoisLookupResponseParsedWhoisResponseOrganization
+    organization: typing.Optional[AsnWhoisLookupResponseParsedWhoisResponseOrganization] = None
     technical_contacts: typing.List[AsnWhoisLookupResponseParsedWhoisResponseTechnicalContactsItem]
-    abuse_contacts: typing.List[AsnWhoisLookupResponseParsedWhoisResponseAbuseContactsItem]
+    abuse_contacts: typing.Optional[typing.List[AsnWhoisLookupResponseParsedWhoisResponseAbuseContactsItem]] = None
     query_time: typing.Optional[str] = pydantic.Field(default=None)
     """
     Timestamp when the WHOIS query was executed, in `YYYY-MM-DD HH:mm:ss` format — not ISO 8601 (no `T` separator, no milliseconds, no `Z`).

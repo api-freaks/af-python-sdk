@@ -69,10 +69,10 @@ class BulkDomainDnsLookupResponseBulkDnsInfoItem(UniversalBaseModel):
     """
 
     dns_types: typing_extensions.Annotated[
-        BulkDomainDnsLookupResponseBulkDnsInfoItemDnsTypes,
+        typing.Optional[BulkDomainDnsLookupResponseBulkDnsInfoItemDnsTypes],
         FieldMetadata(alias="dnsTypes"),
         pydantic.Field(alias="dnsTypes"),
-    ]
+    ] = None
     dns_records: typing_extensions.Annotated[
         typing.List[BulkDomainDnsLookupResponseBulkDnsInfoItemDnsRecordsItem],
         FieldMetadata(alias="dnsRecords"),
