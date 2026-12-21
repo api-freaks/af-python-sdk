@@ -10,9 +10,9 @@ from ..core.serialization import FieldMetadata
 
 class BulkEmailValidateResponseEmailResponseItemDomain(UniversalBaseModel):
     name: str
-    disposable: bool
-    spam: bool
-    free: bool
+    disposable: typing.Optional[bool] = None
+    spam: typing.Optional[bool] = None
+    free: typing.Optional[bool] = None
     catch_all: typing_extensions.Annotated[
         typing.Optional[bool], FieldMetadata(alias="catchAll"), pydantic.Field(alias="catchAll")
     ] = None

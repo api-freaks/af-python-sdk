@@ -19,14 +19,16 @@ from .domain_ssl_chain_lookup_response_ssl_certificates_item_extensions_subject_
 
 class DomainSslChainLookupResponseSslCertificatesItemExtensions(UniversalBaseModel):
     authority_key_identifier: typing_extensions.Annotated[
-        str, FieldMetadata(alias="authorityKeyIdentifier"), pydantic.Field(alias="authorityKeyIdentifier")
-    ]
+        typing.Optional[str],
+        FieldMetadata(alias="authorityKeyIdentifier"),
+        pydantic.Field(alias="authorityKeyIdentifier"),
+    ] = None
     subject_key_identifier: typing_extensions.Annotated[
-        str, FieldMetadata(alias="subjectKeyIdentifier"), pydantic.Field(alias="subjectKeyIdentifier")
-    ]
+        typing.Optional[str], FieldMetadata(alias="subjectKeyIdentifier"), pydantic.Field(alias="subjectKeyIdentifier")
+    ] = None
     key_usages: typing_extensions.Annotated[
-        typing.List[str], FieldMetadata(alias="keyUsages"), pydantic.Field(alias="keyUsages")
-    ]
+        typing.Optional[typing.List[str]], FieldMetadata(alias="keyUsages"), pydantic.Field(alias="keyUsages")
+    ] = None
     extended_key_usages: typing_extensions.Annotated[
         typing.Optional[typing.List[str]],
         FieldMetadata(alias="extendedKeyUsages"),

@@ -29,8 +29,8 @@ class BulkEmailValidateResponseEmailResponseItem(UniversalBaseModel):
         bool, FieldMetadata(alias="validSyntax"), pydantic.Field(alias="validSyntax")
     ]
     domain: BulkEmailValidateResponseEmailResponseItemDomain
-    account: BulkEmailValidateResponseEmailResponseItemAccount
-    dns: BulkEmailValidateResponseEmailResponseItemDns
+    account: typing.Optional[BulkEmailValidateResponseEmailResponseItemAccount] = None
+    dns: typing.Optional[BulkEmailValidateResponseEmailResponseItemDns] = None
     ip: typing.Optional[str] = None
     address: typing.Optional[BulkEmailValidateResponseEmailResponseItemAddress] = None
 

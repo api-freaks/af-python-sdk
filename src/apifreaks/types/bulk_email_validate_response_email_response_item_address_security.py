@@ -10,8 +10,8 @@ class BulkEmailValidateResponseEmailResponseItemAddressSecurity(UniversalBaseMod
     threat_score: float
     is_tor: bool
     is_proxy: bool
-    proxy_type: str
-    proxy_provider: str
+    proxy_type: typing.Optional[str] = None
+    proxy_provider: typing.Optional[str] = None
     is_anonymous: bool
     is_known_attacker: bool
     is_spam: bool

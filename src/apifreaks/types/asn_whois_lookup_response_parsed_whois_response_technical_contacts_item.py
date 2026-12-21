@@ -8,8 +8,8 @@ from ..core.pydantic_utilities import IS_PYDANTIC_V2, UniversalBaseModel
 
 class AsnWhoisLookupResponseParsedWhoisResponseTechnicalContactsItem(UniversalBaseModel):
     handle: str
-    name: str
-    email: typing.List[str]
+    name: typing.Optional[str] = None
+    email: typing.Optional[typing.List[str]] = None
     phone: typing.Optional[typing.List[str]] = None
     source: typing.Optional[str] = None
 
