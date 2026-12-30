@@ -205,6 +205,8 @@ from .types.ip_whois_lookup_response import IpWhoisLookupResponse
 from .types.marine_weather_request_format import MarineWeatherRequestFormat
 from .types.marine_weather_request_precision import MarineWeatherRequestPrecision
 from .types.marine_weather_response import MarineWeatherResponse
+from .types.ocr_predict_request_model import OcrPredictRequestModel
+from .types.ocr_predict_response import OcrPredictResponse
 from .types.pdf_compress_request_compression_level import PdfCompressRequestCompressionLevel
 from .types.pdf_compress_request_format import PdfCompressRequestFormat
 from .types.pdf_compress_response import PdfCompressResponse
@@ -5690,6 +5692,74 @@ class ApifreaksApi:
         """
         _response = self._raw_client.bulk_screenshot_capture(
             api_key=api_key, urls=urls, format=format, request_options=request_options
+        )
+        return _response.data
+
+    def ocr_predict(
+        self,
+        *,
+        api_key: str,
+        model: OcrPredictRequestModel,
+        url: typing.Optional[str] = None,
+        page_range: typing.Optional[str] = None,
+        zone: typing.Optional[str] = None,
+        new_line: typing.Optional[int] = None,
+        file: typing.Optional[core.File] = OMIT,
+        request_options: typing.Optional[RequestOptions] = None,
+    ) -> OcrPredictResponse:
+        """
+        Send an image, a PDF or a ZIP of images in the multipart field `file`, or a link in `url`. The response holds one entry in OCRText for each image, page, file or zone sent, in the order sent.
+
+        Parameters
+        ----------
+        api_key : str
+            Your API key
+
+        model : OcrPredictRequestModel
+            `ocr-v1` is the general model for documents and photos (250 credits per request). `mini-ocr-v1` reads text CAPTCHAs (150 credits per request) and does not take PDFs, `page_range` or `zone`.
+
+        url : typing.Optional[str]
+            URL of the image or PDF to read. Required when no `file` is sent.
+
+        page_range : typing.Optional[str]
+            The pages of a PDF to read, as single pages, ranges or both separated by commas, such as `1,3,5-10`, or `allpages`. Only for PDFs sent to `ocr-v1`.
+
+        zone : typing.Optional[str]
+            The areas of a single image to read, in pixels, as `top:left:height:width` from the top-left corner. Separate several zones with commas. Only for single images sent to `ocr-v1`.
+
+        new_line : typing.Optional[int]
+            Set to 1 to split the text of each file into one string per line.
+
+        file : typing.Optional[core.File]
+            See core.File for more documentation
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        OcrPredictResponse
+            Request is processed successfully. OCRText holds one entry for each image, page, file or zone sent, in the order sent. Each entry is a string, or a list of lines when new_line=1.
+
+        Examples
+        --------
+        from apifreaks import ApifreaksApi
+
+        client = ApifreaksApi()
+        client.ocr_predict(
+            api_key="apiKey",
+            model="ocr-v1",
+        )
+        """
+        _response = self._raw_client.ocr_predict(
+            api_key=api_key,
+            model=model,
+            url=url,
+            page_range=page_range,
+            zone=zone,
+            new_line=new_line,
+            file=file,
+            request_options=request_options,
         )
         return _response.data
 
@@ -14992,6 +15062,82 @@ class AsyncApifreaksApi:
         """
         _response = await self._raw_client.bulk_screenshot_capture(
             api_key=api_key, urls=urls, format=format, request_options=request_options
+        )
+        return _response.data
+
+    async def ocr_predict(
+        self,
+        *,
+        api_key: str,
+        model: OcrPredictRequestModel,
+        url: typing.Optional[str] = None,
+        page_range: typing.Optional[str] = None,
+        zone: typing.Optional[str] = None,
+        new_line: typing.Optional[int] = None,
+        file: typing.Optional[core.File] = OMIT,
+        request_options: typing.Optional[RequestOptions] = None,
+    ) -> OcrPredictResponse:
+        """
+        Send an image, a PDF or a ZIP of images in the multipart field `file`, or a link in `url`. The response holds one entry in OCRText for each image, page, file or zone sent, in the order sent.
+
+        Parameters
+        ----------
+        api_key : str
+            Your API key
+
+        model : OcrPredictRequestModel
+            `ocr-v1` is the general model for documents and photos (250 credits per request). `mini-ocr-v1` reads text CAPTCHAs (150 credits per request) and does not take PDFs, `page_range` or `zone`.
+
+        url : typing.Optional[str]
+            URL of the image or PDF to read. Required when no `file` is sent.
+
+        page_range : typing.Optional[str]
+            The pages of a PDF to read, as single pages, ranges or both separated by commas, such as `1,3,5-10`, or `allpages`. Only for PDFs sent to `ocr-v1`.
+
+        zone : typing.Optional[str]
+            The areas of a single image to read, in pixels, as `top:left:height:width` from the top-left corner. Separate several zones with commas. Only for single images sent to `ocr-v1`.
+
+        new_line : typing.Optional[int]
+            Set to 1 to split the text of each file into one string per line.
+
+        file : typing.Optional[core.File]
+            See core.File for more documentation
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        OcrPredictResponse
+            Request is processed successfully. OCRText holds one entry for each image, page, file or zone sent, in the order sent. Each entry is a string, or a list of lines when new_line=1.
+
+        Examples
+        --------
+        import asyncio
+
+        from apifreaks import AsyncApifreaksApi
+
+        client = AsyncApifreaksApi()
+
+
+        async def main() -> None:
+            await client.ocr_predict(
+                api_key="apiKey",
+                model="ocr-v1",
+            )
+
+
+        asyncio.run(main())
+        """
+        _response = await self._raw_client.ocr_predict(
+            api_key=api_key,
+            model=model,
+            url=url,
+            page_range=page_range,
+            zone=zone,
+            new_line=new_line,
+            file=file,
+            request_options=request_options,
         )
         return _response.data
 

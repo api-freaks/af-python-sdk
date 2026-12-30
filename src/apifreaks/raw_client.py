@@ -237,6 +237,8 @@ from .types.marine_weather_response import MarineWeatherResponse
 from .types.method_not_allowed_error_body import MethodNotAllowedErrorBody
 from .types.no_response_error_body import NoResponseErrorBody
 from .types.not_acceptable_error_body import NotAcceptableErrorBody
+from .types.ocr_predict_request_model import OcrPredictRequestModel
+from .types.ocr_predict_response import OcrPredictResponse
 from .types.payment_required_error_body import PaymentRequiredErrorBody
 from .types.pdf_compress_request_compression_level import PdfCompressRequestCompressionLevel
 from .types.pdf_compress_request_format import PdfCompressRequestFormat
@@ -16138,6 +16140,211 @@ class RawApifreaksApi:
                     BulkScreenshotCaptureResponse,
                     parse_obj_as(
                         type_=BulkScreenshotCaptureResponse,  # type: ignore
+                        object_=_response.json(),
+                    ),
+                )
+                return HttpResponse(response=_response, data=_data)
+            if _response.status_code == 400:
+                raise BadRequestError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        BadRequestErrorBody,
+                        parse_obj_as(
+                            type_=BadRequestErrorBody,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 401:
+                raise UnauthorizedError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        UnauthorizedErrorBody,
+                        parse_obj_as(
+                            type_=UnauthorizedErrorBody,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 402:
+                raise PaymentRequiredError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        PaymentRequiredErrorBody,
+                        parse_obj_as(
+                            type_=PaymentRequiredErrorBody,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 403:
+                raise ForbiddenError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        ForbiddenErrorBody,
+                        parse_obj_as(
+                            type_=ForbiddenErrorBody,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 404:
+                raise NotFoundError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        typing.Any,
+                        parse_obj_as(
+                            type_=typing.Any,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 406:
+                raise NotAcceptableError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        NotAcceptableErrorBody,
+                        parse_obj_as(
+                            type_=NotAcceptableErrorBody,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 413:
+                raise ContentTooLargeError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        ContentTooLargeErrorBody,
+                        parse_obj_as(
+                            type_=ContentTooLargeErrorBody,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 429:
+                raise TooManyRequestsError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        TooManyRequestsErrorBody,
+                        parse_obj_as(
+                            type_=TooManyRequestsErrorBody,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 500:
+                raise InternalServerError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        InternalServerErrorBody,
+                        parse_obj_as(
+                            type_=InternalServerErrorBody,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 503:
+                raise ServiceUnavailableError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        ServiceUnavailableErrorBody,
+                        parse_obj_as(
+                            type_=ServiceUnavailableErrorBody,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 504:
+                raise GatewayTimeoutError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        GatewayTimeoutErrorBody,
+                        parse_obj_as(
+                            type_=GatewayTimeoutErrorBody,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            _response_json = _response.json()
+        except JSONDecodeError:
+            raise ApiError(status_code=_response.status_code, headers=dict(_response.headers), body=_response.text)
+        except ValidationError as e:
+            raise ParsingError(
+                status_code=_response.status_code, headers=dict(_response.headers), body=_response.json(), cause=e
+            )
+        raise ApiError(status_code=_response.status_code, headers=dict(_response.headers), body=_response_json)
+
+    def ocr_predict(
+        self,
+        *,
+        api_key: str,
+        model: OcrPredictRequestModel,
+        url: typing.Optional[str] = None,
+        page_range: typing.Optional[str] = None,
+        zone: typing.Optional[str] = None,
+        new_line: typing.Optional[int] = None,
+        file: typing.Optional[core.File] = OMIT,
+        request_options: typing.Optional[RequestOptions] = None,
+    ) -> HttpResponse[OcrPredictResponse]:
+        """
+        Send an image, a PDF or a ZIP of images in the multipart field `file`, or a link in `url`. The response holds one entry in OCRText for each image, page, file or zone sent, in the order sent.
+
+        Parameters
+        ----------
+        api_key : str
+            Your API key
+
+        model : OcrPredictRequestModel
+            `ocr-v1` is the general model for documents and photos (250 credits per request). `mini-ocr-v1` reads text CAPTCHAs (150 credits per request) and does not take PDFs, `page_range` or `zone`.
+
+        url : typing.Optional[str]
+            URL of the image or PDF to read. Required when no `file` is sent.
+
+        page_range : typing.Optional[str]
+            The pages of a PDF to read, as single pages, ranges or both separated by commas, such as `1,3,5-10`, or `allpages`. Only for PDFs sent to `ocr-v1`.
+
+        zone : typing.Optional[str]
+            The areas of a single image to read, in pixels, as `top:left:height:width` from the top-left corner. Separate several zones with commas. Only for single images sent to `ocr-v1`.
+
+        new_line : typing.Optional[int]
+            Set to 1 to split the text of each file into one string per line.
+
+        file : typing.Optional[core.File]
+            See core.File for more documentation
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        HttpResponse[OcrPredictResponse]
+            Request is processed successfully. OCRText holds one entry for each image, page, file or zone sent, in the order sent. Each entry is a string, or a list of lines when new_line=1.
+        """
+        _response = self._client_wrapper.httpx_client.request(
+            "v1.0/ocr/predict",
+            method="POST",
+            params={
+                "apiKey": api_key,
+                "model": model,
+                "url": url,
+                "page_range": page_range,
+                "zone": zone,
+                "new_line": new_line,
+            },
+            data={},
+            files={
+                **({"file": file} if file is not None else {}),
+            },
+            request_options=request_options,
+            omit=OMIT,
+            force_multipart=True,
+        )
+        try:
+            if 200 <= _response.status_code < 300:
+                _data = typing.cast(
+                    OcrPredictResponse,
+                    parse_obj_as(
+                        type_=OcrPredictResponse,  # type: ignore
                         object_=_response.json(),
                     ),
                 )
@@ -43154,6 +43361,211 @@ class AsyncRawApifreaksApi:
                     BulkScreenshotCaptureResponse,
                     parse_obj_as(
                         type_=BulkScreenshotCaptureResponse,  # type: ignore
+                        object_=_response.json(),
+                    ),
+                )
+                return AsyncHttpResponse(response=_response, data=_data)
+            if _response.status_code == 400:
+                raise BadRequestError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        BadRequestErrorBody,
+                        parse_obj_as(
+                            type_=BadRequestErrorBody,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 401:
+                raise UnauthorizedError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        UnauthorizedErrorBody,
+                        parse_obj_as(
+                            type_=UnauthorizedErrorBody,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 402:
+                raise PaymentRequiredError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        PaymentRequiredErrorBody,
+                        parse_obj_as(
+                            type_=PaymentRequiredErrorBody,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 403:
+                raise ForbiddenError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        ForbiddenErrorBody,
+                        parse_obj_as(
+                            type_=ForbiddenErrorBody,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 404:
+                raise NotFoundError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        typing.Any,
+                        parse_obj_as(
+                            type_=typing.Any,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 406:
+                raise NotAcceptableError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        NotAcceptableErrorBody,
+                        parse_obj_as(
+                            type_=NotAcceptableErrorBody,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 413:
+                raise ContentTooLargeError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        ContentTooLargeErrorBody,
+                        parse_obj_as(
+                            type_=ContentTooLargeErrorBody,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 429:
+                raise TooManyRequestsError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        TooManyRequestsErrorBody,
+                        parse_obj_as(
+                            type_=TooManyRequestsErrorBody,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 500:
+                raise InternalServerError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        InternalServerErrorBody,
+                        parse_obj_as(
+                            type_=InternalServerErrorBody,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 503:
+                raise ServiceUnavailableError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        ServiceUnavailableErrorBody,
+                        parse_obj_as(
+                            type_=ServiceUnavailableErrorBody,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 504:
+                raise GatewayTimeoutError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        GatewayTimeoutErrorBody,
+                        parse_obj_as(
+                            type_=GatewayTimeoutErrorBody,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            _response_json = _response.json()
+        except JSONDecodeError:
+            raise ApiError(status_code=_response.status_code, headers=dict(_response.headers), body=_response.text)
+        except ValidationError as e:
+            raise ParsingError(
+                status_code=_response.status_code, headers=dict(_response.headers), body=_response.json(), cause=e
+            )
+        raise ApiError(status_code=_response.status_code, headers=dict(_response.headers), body=_response_json)
+
+    async def ocr_predict(
+        self,
+        *,
+        api_key: str,
+        model: OcrPredictRequestModel,
+        url: typing.Optional[str] = None,
+        page_range: typing.Optional[str] = None,
+        zone: typing.Optional[str] = None,
+        new_line: typing.Optional[int] = None,
+        file: typing.Optional[core.File] = OMIT,
+        request_options: typing.Optional[RequestOptions] = None,
+    ) -> AsyncHttpResponse[OcrPredictResponse]:
+        """
+        Send an image, a PDF or a ZIP of images in the multipart field `file`, or a link in `url`. The response holds one entry in OCRText for each image, page, file or zone sent, in the order sent.
+
+        Parameters
+        ----------
+        api_key : str
+            Your API key
+
+        model : OcrPredictRequestModel
+            `ocr-v1` is the general model for documents and photos (250 credits per request). `mini-ocr-v1` reads text CAPTCHAs (150 credits per request) and does not take PDFs, `page_range` or `zone`.
+
+        url : typing.Optional[str]
+            URL of the image or PDF to read. Required when no `file` is sent.
+
+        page_range : typing.Optional[str]
+            The pages of a PDF to read, as single pages, ranges or both separated by commas, such as `1,3,5-10`, or `allpages`. Only for PDFs sent to `ocr-v1`.
+
+        zone : typing.Optional[str]
+            The areas of a single image to read, in pixels, as `top:left:height:width` from the top-left corner. Separate several zones with commas. Only for single images sent to `ocr-v1`.
+
+        new_line : typing.Optional[int]
+            Set to 1 to split the text of each file into one string per line.
+
+        file : typing.Optional[core.File]
+            See core.File for more documentation
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        AsyncHttpResponse[OcrPredictResponse]
+            Request is processed successfully. OCRText holds one entry for each image, page, file or zone sent, in the order sent. Each entry is a string, or a list of lines when new_line=1.
+        """
+        _response = await self._client_wrapper.httpx_client.request(
+            "v1.0/ocr/predict",
+            method="POST",
+            params={
+                "apiKey": api_key,
+                "model": model,
+                "url": url,
+                "page_range": page_range,
+                "zone": zone,
+                "new_line": new_line,
+            },
+            data={},
+            files={
+                **({"file": file} if file is not None else {}),
+            },
+            request_options=request_options,
+            omit=OMIT,
+            force_multipart=True,
+        )
+        try:
+            if 200 <= _response.status_code < 300:
+                _data = typing.cast(
+                    OcrPredictResponse,
+                    parse_obj_as(
+                        type_=OcrPredictResponse,  # type: ignore
                         object_=_response.json(),
                     ),
                 )
