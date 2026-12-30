@@ -13,6 +13,7 @@ from .core.parse_error import ParsingError
 from .core.pydantic_utilities import parse_obj_as
 from .core.request_options import RequestOptions
 from .core.serialization import convert_and_respect_annotation_metadata
+from .errors.bad_gateway_error import BadGatewayError
 from .errors.bad_request_error import BadRequestError
 from .errors.content_too_large_error import ContentTooLargeError
 from .errors.forbidden_error import ForbiddenError
@@ -41,6 +42,7 @@ from .types.astronomy_lookup_response import AstronomyLookupResponse
 from .types.astronomy_lookup_v2request_format import AstronomyLookupV2RequestFormat
 from .types.astronomy_lookup_v2request_lang import AstronomyLookupV2RequestLang
 from .types.astronomy_lookup_v2response import AstronomyLookupV2Response
+from .types.bad_gateway_error_body import BadGatewayErrorBody
 from .types.bad_request_error_body import BadRequestErrorBody
 from .types.bulk_current_weather_request_format import BulkCurrentWeatherRequestFormat
 from .types.bulk_current_weather_request_locations_item import BulkCurrentWeatherRequestLocationsItem
@@ -51,6 +53,9 @@ from .types.bulk_disposable_email_check_v2response import BulkDisposableEmailChe
 from .types.bulk_domain_availability_check_request_format import BulkDomainAvailabilityCheckRequestFormat
 from .types.bulk_domain_availability_check_request_source import BulkDomainAvailabilityCheckRequestSource
 from .types.bulk_domain_availability_check_response import BulkDomainAvailabilityCheckResponse
+from .types.bulk_domain_availability_check_v2request_format import BulkDomainAvailabilityCheckV2RequestFormat
+from .types.bulk_domain_availability_check_v2request_source import BulkDomainAvailabilityCheckV2RequestSource
+from .types.bulk_domain_availability_check_v2response import BulkDomainAvailabilityCheckV2Response
 from .types.bulk_domain_dns_lookup_request_format import BulkDomainDnsLookupRequestFormat
 from .types.bulk_domain_dns_lookup_response import BulkDomainDnsLookupResponse
 from .types.bulk_domain_whois_lookup_request_format import BulkDomainWhoisLookupRequestFormat
@@ -60,6 +65,9 @@ from .types.bulk_domain_whois_lookup_v2response import BulkDomainWhoisLookupV2Re
 from .types.bulk_email_validate_request_email_data_item import BulkEmailValidateRequestEmailDataItem
 from .types.bulk_email_validate_request_format import BulkEmailValidateRequestFormat
 from .types.bulk_email_validate_response import BulkEmailValidateResponse
+from .types.bulk_email_validate_v2request_email_data_item import BulkEmailValidateV2RequestEmailDataItem
+from .types.bulk_email_validate_v2request_format import BulkEmailValidateV2RequestFormat
+from .types.bulk_email_validate_v2response import BulkEmailValidateV2Response
 from .types.bulk_geolocation_lookup_request_format import BulkGeolocationLookupRequestFormat
 from .types.bulk_geolocation_lookup_response_item import BulkGeolocationLookupResponseItem
 from .types.bulk_geolocation_lookup_v2request_format import BulkGeolocationLookupV2RequestFormat
@@ -135,9 +143,15 @@ from .types.disposable_email_check_v2response import DisposableEmailCheckV2Respo
 from .types.domain_availability_check_request_format import DomainAvailabilityCheckRequestFormat
 from .types.domain_availability_check_request_source import DomainAvailabilityCheckRequestSource
 from .types.domain_availability_check_response import DomainAvailabilityCheckResponse
+from .types.domain_availability_check_v2request_format import DomainAvailabilityCheckV2RequestFormat
+from .types.domain_availability_check_v2request_source import DomainAvailabilityCheckV2RequestSource
+from .types.domain_availability_check_v2response import DomainAvailabilityCheckV2Response
 from .types.domain_availability_suggestions_request_format import DomainAvailabilitySuggestionsRequestFormat
 from .types.domain_availability_suggestions_request_source import DomainAvailabilitySuggestionsRequestSource
 from .types.domain_availability_suggestions_response import DomainAvailabilitySuggestionsResponse
+from .types.domain_availability_suggestions_v2request_format import DomainAvailabilitySuggestionsV2RequestFormat
+from .types.domain_availability_suggestions_v2request_source import DomainAvailabilitySuggestionsV2RequestSource
+from .types.domain_availability_suggestions_v2response import DomainAvailabilitySuggestionsV2Response
 from .types.domain_dns_history_request_format import DomainDnsHistoryRequestFormat
 from .types.domain_dns_history_response import DomainDnsHistoryResponse
 from .types.domain_dns_lookup_request_format import DomainDnsLookupRequestFormat
@@ -164,6 +178,8 @@ from .types.domain_whois_reverse_request_mode import DomainWhoisReverseRequestMo
 from .types.domain_whois_reverse_response import DomainWhoisReverseResponse
 from .types.email_validate_request_format import EmailValidateRequestFormat
 from .types.email_validate_response import EmailValidateResponse
+from .types.email_validate_v2request_format import EmailValidateV2RequestFormat
+from .types.email_validate_v2response import EmailValidateV2Response
 from .types.flood_forecast_request_format import FloodForecastRequestFormat
 from .types.flood_forecast_request_precision import FloodForecastRequestPrecision
 from .types.flood_forecast_response import FloodForecastResponse
@@ -4558,6 +4574,436 @@ class RawApifreaksApi:
             )
         raise ApiError(status_code=_response.status_code, headers=dict(_response.headers), body=_response_json)
 
+    def email_validate_v2(
+        self,
+        *,
+        api_key: str,
+        email: str,
+        format: typing.Optional[EmailValidateV2RequestFormat] = None,
+        name: typing.Optional[str] = OMIT,
+        ip: typing.Optional[str] = OMIT,
+        request_options: typing.Optional[RequestOptions] = None,
+    ) -> HttpResponse[EmailValidateV2Response]:
+        """
+        Validates one email address and returns its deliverability status, reason, risk score, and domain, account and DNS details. Send `ip` to add geolocation and security data for that IP address.
+
+        Parameters
+        ----------
+        api_key : str
+            Your API key
+
+        email : str
+            The email address to check. A malformed address is not an error: it returns a 200 with `validSyntax` set to `false`.
+
+        format : typing.Optional[EmailValidateV2RequestFormat]
+            Response format: json or xml. Any other value returns a 406.
+
+        name : typing.Optional[str]
+            Optional label for record tracking, returned with the result.
+
+        ip : typing.Optional[str]
+            Optional IP address, IPv4 or IPv6, for geolocation and security data. Recommended: without it the risk score has no IP reputation in it.
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        HttpResponse[EmailValidateV2Response]
+            Success. An invalid or malformed address is also a 200: read `status`, `reason` and `validSyntax`. A check that could not finish has `success` set to `false`.
+        """
+        _response = self._client_wrapper.httpx_client.request(
+            "v2.0/email-validation/single",
+            method="POST",
+            params={
+                "apiKey": api_key,
+                "format": format,
+            },
+            json={
+                "email": email,
+                "name": name,
+                "ip": ip,
+            },
+            headers={
+                "content-type": "application/json",
+            },
+            request_options=request_options,
+            omit=OMIT,
+        )
+        try:
+            if 200 <= _response.status_code < 300:
+                _data = typing.cast(
+                    EmailValidateV2Response,
+                    parse_obj_as(
+                        type_=EmailValidateV2Response,  # type: ignore
+                        object_=_response.json(),
+                    ),
+                )
+                return HttpResponse(response=_response, data=_data)
+            if _response.status_code == 400:
+                raise BadRequestError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        BadRequestErrorBody,
+                        parse_obj_as(
+                            type_=BadRequestErrorBody,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 401:
+                raise UnauthorizedError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        UnauthorizedErrorBody,
+                        parse_obj_as(
+                            type_=UnauthorizedErrorBody,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 402:
+                raise PaymentRequiredError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        PaymentRequiredErrorBody,
+                        parse_obj_as(
+                            type_=PaymentRequiredErrorBody,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 403:
+                raise ForbiddenError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        ForbiddenErrorBody,
+                        parse_obj_as(
+                            type_=ForbiddenErrorBody,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 404:
+                raise NotFoundError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        typing.Any,
+                        parse_obj_as(
+                            type_=typing.Any,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 406:
+                raise NotAcceptableError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        NotAcceptableErrorBody,
+                        parse_obj_as(
+                            type_=NotAcceptableErrorBody,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 408:
+                raise RequestTimeoutError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        RequestTimeoutErrorBody,
+                        parse_obj_as(
+                            type_=RequestTimeoutErrorBody,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 413:
+                raise ContentTooLargeError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        ContentTooLargeErrorBody,
+                        parse_obj_as(
+                            type_=ContentTooLargeErrorBody,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 429:
+                raise TooManyRequestsError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        TooManyRequestsErrorBody,
+                        parse_obj_as(
+                            type_=TooManyRequestsErrorBody,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 500:
+                raise InternalServerError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        InternalServerErrorBody,
+                        parse_obj_as(
+                            type_=InternalServerErrorBody,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 502:
+                raise BadGatewayError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        BadGatewayErrorBody,
+                        parse_obj_as(
+                            type_=BadGatewayErrorBody,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 503:
+                raise ServiceUnavailableError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        ServiceUnavailableErrorBody,
+                        parse_obj_as(
+                            type_=ServiceUnavailableErrorBody,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 504:
+                raise GatewayTimeoutError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        GatewayTimeoutErrorBody,
+                        parse_obj_as(
+                            type_=GatewayTimeoutErrorBody,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            _response_json = _response.json()
+        except JSONDecodeError:
+            raise ApiError(status_code=_response.status_code, headers=dict(_response.headers), body=_response.text)
+        except ValidationError as e:
+            raise ParsingError(
+                status_code=_response.status_code, headers=dict(_response.headers), body=_response.json(), cause=e
+            )
+        raise ApiError(status_code=_response.status_code, headers=dict(_response.headers), body=_response_json)
+
+    def bulk_email_validate_v2(
+        self,
+        *,
+        api_key: str,
+        email_data: typing.Sequence[BulkEmailValidateV2RequestEmailDataItem],
+        format: typing.Optional[BulkEmailValidateV2RequestFormat] = None,
+        request_options: typing.Optional[RequestOptions] = None,
+    ) -> HttpResponse[BulkEmailValidateV2Response]:
+        """
+        Validates up to `100` email addresses and returns one result for each, in the same order as the request.
+
+        Parameters
+        ----------
+        api_key : str
+            Your API key
+
+        email_data : typing.Sequence[BulkEmailValidateV2RequestEmailDataItem]
+            Entries to check, from 1 to 100 per request. A null entry, or an entry with a missing or blank `email`, rejects the whole request with a 400.
+
+        format : typing.Optional[BulkEmailValidateV2RequestFormat]
+            Response format: json or xml. Any other value returns a 406.
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        HttpResponse[BulkEmailValidateV2Response]
+            Success. One result per entry, in the same order as the request. An invalid address, or a check that could not finish, is reported on its own result and does not affect the others.
+        """
+        _response = self._client_wrapper.httpx_client.request(
+            "v2.0/email-validation/bulk",
+            method="POST",
+            params={
+                "apiKey": api_key,
+                "format": format,
+            },
+            json={
+                "emailData": convert_and_respect_annotation_metadata(
+                    object_=email_data,
+                    annotation=typing.Sequence[BulkEmailValidateV2RequestEmailDataItem],
+                    direction="write",
+                ),
+            },
+            headers={
+                "content-type": "application/json",
+            },
+            request_options=request_options,
+            omit=OMIT,
+        )
+        try:
+            if 200 <= _response.status_code < 300:
+                _data = typing.cast(
+                    BulkEmailValidateV2Response,
+                    parse_obj_as(
+                        type_=BulkEmailValidateV2Response,  # type: ignore
+                        object_=_response.json(),
+                    ),
+                )
+                return HttpResponse(response=_response, data=_data)
+            if _response.status_code == 400:
+                raise BadRequestError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        BadRequestErrorBody,
+                        parse_obj_as(
+                            type_=BadRequestErrorBody,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 401:
+                raise UnauthorizedError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        UnauthorizedErrorBody,
+                        parse_obj_as(
+                            type_=UnauthorizedErrorBody,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 402:
+                raise PaymentRequiredError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        PaymentRequiredErrorBody,
+                        parse_obj_as(
+                            type_=PaymentRequiredErrorBody,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 403:
+                raise ForbiddenError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        ForbiddenErrorBody,
+                        parse_obj_as(
+                            type_=ForbiddenErrorBody,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 404:
+                raise NotFoundError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        typing.Any,
+                        parse_obj_as(
+                            type_=typing.Any,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 406:
+                raise NotAcceptableError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        NotAcceptableErrorBody,
+                        parse_obj_as(
+                            type_=NotAcceptableErrorBody,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 408:
+                raise RequestTimeoutError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        RequestTimeoutErrorBody,
+                        parse_obj_as(
+                            type_=RequestTimeoutErrorBody,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 413:
+                raise ContentTooLargeError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        ContentTooLargeErrorBody,
+                        parse_obj_as(
+                            type_=ContentTooLargeErrorBody,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 429:
+                raise TooManyRequestsError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        TooManyRequestsErrorBody,
+                        parse_obj_as(
+                            type_=TooManyRequestsErrorBody,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 500:
+                raise InternalServerError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        InternalServerErrorBody,
+                        parse_obj_as(
+                            type_=InternalServerErrorBody,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 502:
+                raise BadGatewayError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        BadGatewayErrorBody,
+                        parse_obj_as(
+                            type_=BadGatewayErrorBody,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 503:
+                raise ServiceUnavailableError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        ServiceUnavailableErrorBody,
+                        parse_obj_as(
+                            type_=ServiceUnavailableErrorBody,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 504:
+                raise GatewayTimeoutError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        GatewayTimeoutErrorBody,
+                        parse_obj_as(
+                            type_=GatewayTimeoutErrorBody,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            _response_json = _response.json()
+        except JSONDecodeError:
+            raise ApiError(status_code=_response.status_code, headers=dict(_response.headers), body=_response.text)
+        except ValidationError as e:
+            raise ParsingError(
+                status_code=_response.status_code, headers=dict(_response.headers), body=_response.json(), cause=e
+            )
+        raise ApiError(status_code=_response.status_code, headers=dict(_response.headers), body=_response_json)
+
     def phone_validate(
         self,
         *,
@@ -4686,6 +5132,17 @@ class RawApifreaksApi:
                         NotAcceptableErrorBody,
                         parse_obj_as(
                             type_=NotAcceptableErrorBody,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 408:
+                raise RequestTimeoutError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        RequestTimeoutErrorBody,
+                        parse_obj_as(
+                            type_=RequestTimeoutErrorBody,  # type: ignore
                             object_=_response.json(),
                         ),
                     ),
@@ -4874,6 +5331,17 @@ class RawApifreaksApi:
                         NotAcceptableErrorBody,
                         parse_obj_as(
                             type_=NotAcceptableErrorBody,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 408:
+                raise RequestTimeoutError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        RequestTimeoutErrorBody,
+                        parse_obj_as(
+                            type_=RequestTimeoutErrorBody,  # type: ignore
                             object_=_response.json(),
                         ),
                     ),
@@ -7627,6 +8095,610 @@ class RawApifreaksApi:
                         NotAcceptableErrorBody,
                         parse_obj_as(
                             type_=NotAcceptableErrorBody,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 413:
+                raise ContentTooLargeError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        ContentTooLargeErrorBody,
+                        parse_obj_as(
+                            type_=ContentTooLargeErrorBody,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 429:
+                raise TooManyRequestsError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        TooManyRequestsErrorBody,
+                        parse_obj_as(
+                            type_=TooManyRequestsErrorBody,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 500:
+                raise InternalServerError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        InternalServerErrorBody,
+                        parse_obj_as(
+                            type_=InternalServerErrorBody,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 503:
+                raise ServiceUnavailableError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        ServiceUnavailableErrorBody,
+                        parse_obj_as(
+                            type_=ServiceUnavailableErrorBody,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 504:
+                raise GatewayTimeoutError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        GatewayTimeoutErrorBody,
+                        parse_obj_as(
+                            type_=GatewayTimeoutErrorBody,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            _response_json = _response.json()
+        except JSONDecodeError:
+            raise ApiError(status_code=_response.status_code, headers=dict(_response.headers), body=_response.text)
+        except ValidationError as e:
+            raise ParsingError(
+                status_code=_response.status_code, headers=dict(_response.headers), body=_response.json(), cause=e
+            )
+        raise ApiError(status_code=_response.status_code, headers=dict(_response.headers), body=_response_json)
+
+    def domain_availability_check_v2(
+        self,
+        *,
+        api_key: str,
+        domain: str,
+        format: typing.Optional[DomainAvailabilityCheckV2RequestFormat] = None,
+        source: typing.Optional[DomainAvailabilityCheckV2RequestSource] = None,
+        request_options: typing.Optional[RequestOptions] = None,
+    ) -> HttpResponse[DomainAvailabilityCheckV2Response]:
+        """
+        The Domain Search API is designed to simplify the process of finding available domain names across all top-level domains (TLDs) and second-level domains (SLDs).
+
+        Parameters
+        ----------
+        api_key : str
+            Your API key
+
+        domain : str
+            Domain name to check. Uppercase letters and surrounding spaces are accepted. A full URL or subdomain is reduced to the registrable domain, and internationalised names are returned in Punycode.
+
+        format : typing.Optional[DomainAvailabilityCheckV2RequestFormat]
+            Format of the response: json or xml.
+
+        source : typing.Optional[DomainAvailabilityCheckV2RequestSource]
+            Data source: dns (default) or whois. The value must be lowercase. whois can also return expiry_date and domain_status, and the two sources can disagree on availability itself: a name dns reports as AVAILABLE can be UNAVAILABLE in whois.
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        HttpResponse[DomainAvailabilityCheckV2Response]
+            Success
+        """
+        _response = self._client_wrapper.httpx_client.request(
+            "v2.0/domain/availability",
+            method="GET",
+            params={
+                "apiKey": api_key,
+                "format": format,
+                "domain": domain,
+                "source": source,
+            },
+            request_options=request_options,
+        )
+        try:
+            if 200 <= _response.status_code < 300:
+                _data = typing.cast(
+                    DomainAvailabilityCheckV2Response,
+                    parse_obj_as(
+                        type_=DomainAvailabilityCheckV2Response,  # type: ignore
+                        object_=_response.json(),
+                    ),
+                )
+                return HttpResponse(response=_response, data=_data)
+            if _response.status_code == 400:
+                raise BadRequestError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        BadRequestErrorBody,
+                        parse_obj_as(
+                            type_=BadRequestErrorBody,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 401:
+                raise UnauthorizedError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        UnauthorizedErrorBody,
+                        parse_obj_as(
+                            type_=UnauthorizedErrorBody,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 402:
+                raise PaymentRequiredError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        PaymentRequiredErrorBody,
+                        parse_obj_as(
+                            type_=PaymentRequiredErrorBody,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 403:
+                raise ForbiddenError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        ForbiddenErrorBody,
+                        parse_obj_as(
+                            type_=ForbiddenErrorBody,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 404:
+                raise NotFoundError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        typing.Any,
+                        parse_obj_as(
+                            type_=typing.Any,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 406:
+                raise NotAcceptableError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        NotAcceptableErrorBody,
+                        parse_obj_as(
+                            type_=NotAcceptableErrorBody,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 408:
+                raise RequestTimeoutError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        RequestTimeoutErrorBody,
+                        parse_obj_as(
+                            type_=RequestTimeoutErrorBody,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 413:
+                raise ContentTooLargeError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        ContentTooLargeErrorBody,
+                        parse_obj_as(
+                            type_=ContentTooLargeErrorBody,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 429:
+                raise TooManyRequestsError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        TooManyRequestsErrorBody,
+                        parse_obj_as(
+                            type_=TooManyRequestsErrorBody,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 500:
+                raise InternalServerError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        InternalServerErrorBody,
+                        parse_obj_as(
+                            type_=InternalServerErrorBody,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 503:
+                raise ServiceUnavailableError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        ServiceUnavailableErrorBody,
+                        parse_obj_as(
+                            type_=ServiceUnavailableErrorBody,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 504:
+                raise GatewayTimeoutError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        GatewayTimeoutErrorBody,
+                        parse_obj_as(
+                            type_=GatewayTimeoutErrorBody,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            _response_json = _response.json()
+        except JSONDecodeError:
+            raise ApiError(status_code=_response.status_code, headers=dict(_response.headers), body=_response.text)
+        except ValidationError as e:
+            raise ParsingError(
+                status_code=_response.status_code, headers=dict(_response.headers), body=_response.json(), cause=e
+            )
+        raise ApiError(status_code=_response.status_code, headers=dict(_response.headers), body=_response_json)
+
+    def bulk_domain_availability_check_v2(
+        self,
+        *,
+        api_key: str,
+        domain_names: typing.Sequence[str],
+        format: typing.Optional[BulkDomainAvailabilityCheckV2RequestFormat] = None,
+        source: typing.Optional[BulkDomainAvailabilityCheckV2RequestSource] = None,
+        request_options: typing.Optional[RequestOptions] = None,
+    ) -> HttpResponse[BulkDomainAvailabilityCheckV2Response]:
+        """
+        Check the availability of a list of domains. Up to `100 entries per request`, counted before repeats are removed. Each entry is trimmed, lowercased, reduced from a URL or subdomain to the registrable domain and converted to Punycode when it is internationalised. The same text sent twice returns one result. Two spellings of one domain return two results and are billed as two.
+
+        Parameters
+        ----------
+        api_key : str
+            Your API key
+
+        domain_names : typing.Sequence[str]
+            List of domain names to check. Maximum 100 domains per request.
+
+        format : typing.Optional[BulkDomainAvailabilityCheckV2RequestFormat]
+            Format of the response: json or xml.
+
+        source : typing.Optional[BulkDomainAvailabilityCheckV2RequestSource]
+            Data source: dns (default) or whois. whois can also return expiry_date and domain_status, and the two sources can disagree on availability itself: a name dns reports as AVAILABLE can be UNAVAILABLE in whois.
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        HttpResponse[BulkDomainAvailabilityCheckV2Response]
+            Success: every domain was processed. Order is not guaranteed. Exact duplicates return one result, and empty strings sent with other names are skipped.
+        """
+        _response = self._client_wrapper.httpx_client.request(
+            "v2.0/domain/availability",
+            method="POST",
+            params={
+                "apiKey": api_key,
+                "format": format,
+                "source": source,
+            },
+            json={
+                "domainNames": domain_names,
+            },
+            headers={
+                "content-type": "application/json",
+            },
+            request_options=request_options,
+            omit=OMIT,
+        )
+        try:
+            if 200 <= _response.status_code < 300:
+                _data = typing.cast(
+                    BulkDomainAvailabilityCheckV2Response,
+                    parse_obj_as(
+                        type_=BulkDomainAvailabilityCheckV2Response,  # type: ignore
+                        object_=_response.json(),
+                    ),
+                )
+                return HttpResponse(response=_response, data=_data)
+            if _response.status_code == 400:
+                raise BadRequestError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        BadRequestErrorBody,
+                        parse_obj_as(
+                            type_=BadRequestErrorBody,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 401:
+                raise UnauthorizedError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        UnauthorizedErrorBody,
+                        parse_obj_as(
+                            type_=UnauthorizedErrorBody,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 402:
+                raise PaymentRequiredError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        PaymentRequiredErrorBody,
+                        parse_obj_as(
+                            type_=PaymentRequiredErrorBody,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 403:
+                raise ForbiddenError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        ForbiddenErrorBody,
+                        parse_obj_as(
+                            type_=ForbiddenErrorBody,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 404:
+                raise NotFoundError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        typing.Any,
+                        parse_obj_as(
+                            type_=typing.Any,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 406:
+                raise NotAcceptableError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        NotAcceptableErrorBody,
+                        parse_obj_as(
+                            type_=NotAcceptableErrorBody,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 413:
+                raise ContentTooLargeError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        ContentTooLargeErrorBody,
+                        parse_obj_as(
+                            type_=ContentTooLargeErrorBody,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 429:
+                raise TooManyRequestsError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        TooManyRequestsErrorBody,
+                        parse_obj_as(
+                            type_=TooManyRequestsErrorBody,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 500:
+                raise InternalServerError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        InternalServerErrorBody,
+                        parse_obj_as(
+                            type_=InternalServerErrorBody,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 502:
+                raise BadGatewayError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        BadGatewayErrorBody,
+                        parse_obj_as(
+                            type_=BadGatewayErrorBody,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 503:
+                raise ServiceUnavailableError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        ServiceUnavailableErrorBody,
+                        parse_obj_as(
+                            type_=ServiceUnavailableErrorBody,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 504:
+                raise GatewayTimeoutError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        GatewayTimeoutErrorBody,
+                        parse_obj_as(
+                            type_=GatewayTimeoutErrorBody,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            _response_json = _response.json()
+        except JSONDecodeError:
+            raise ApiError(status_code=_response.status_code, headers=dict(_response.headers), body=_response.text)
+        except ValidationError as e:
+            raise ParsingError(
+                status_code=_response.status_code, headers=dict(_response.headers), body=_response.json(), cause=e
+            )
+        raise ApiError(status_code=_response.status_code, headers=dict(_response.headers), body=_response_json)
+
+    def domain_availability_suggestions_v2(
+        self,
+        *,
+        api_key: str,
+        domain: str,
+        format: typing.Optional[DomainAvailabilitySuggestionsV2RequestFormat] = None,
+        source: typing.Optional[DomainAvailabilitySuggestionsV2RequestSource] = None,
+        sug: typing.Optional[bool] = None,
+        count: typing.Optional[int] = None,
+        request_options: typing.Optional[RequestOptions] = None,
+    ) -> HttpResponse[DomainAvailabilitySuggestionsV2Response]:
+        """
+        The Domain Search API is designed to simplify the process of finding available domain names across all top-level domains (TLDs) and second-level domains (SLDs).
+
+        Parameters
+        ----------
+        api_key : str
+            Your API key
+
+        domain : str
+            Domain name to check and build suggestions from. Uppercase letters and surrounding spaces are accepted. A full URL or subdomain is reduced to the registrable domain, and internationalised names are returned in Punycode.
+
+        format : typing.Optional[DomainAvailabilitySuggestionsV2RequestFormat]
+            Format of the response: json or xml.
+
+        source : typing.Optional[DomainAvailabilitySuggestionsV2RequestSource]
+            Data source: dns (default) or whois. The value must be lowercase. whois can also return expiry_date and domain_status, and the two sources can disagree on availability itself: a name dns reports as AVAILABLE can be UNAVAILABLE in whois.
+
+        sug : typing.Optional[bool]
+            Omit it, or send true, to get an array of suggested domains. Any other value (false, 0, an empty string) returns a single result for exactly the given domain.
+
+        count : typing.Optional[int]
+            Number of suggestions, a whole number from 1 to 100. At least 5 are returned for lower values. 0, negative, decimal or non-numeric values and values over 100 return 400.
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        HttpResponse[DomainAvailabilitySuggestionsV2Response]
+            Success. An array of suggestions, or a single result when sug is not true.
+        """
+        _response = self._client_wrapper.httpx_client.request(
+            "v2.0/domain/availability/suggestions",
+            method="GET",
+            params={
+                "apiKey": api_key,
+                "format": format,
+                "domain": domain,
+                "source": source,
+                "sug": sug,
+                "count": count,
+            },
+            request_options=request_options,
+        )
+        try:
+            if 200 <= _response.status_code < 300:
+                _data = typing.cast(
+                    DomainAvailabilitySuggestionsV2Response,
+                    parse_obj_as(
+                        type_=DomainAvailabilitySuggestionsV2Response,  # type: ignore
+                        object_=_response.json(),
+                    ),
+                )
+                return HttpResponse(response=_response, data=_data)
+            if _response.status_code == 400:
+                raise BadRequestError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        BadRequestErrorBody,
+                        parse_obj_as(
+                            type_=BadRequestErrorBody,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 401:
+                raise UnauthorizedError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        UnauthorizedErrorBody,
+                        parse_obj_as(
+                            type_=UnauthorizedErrorBody,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 402:
+                raise PaymentRequiredError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        PaymentRequiredErrorBody,
+                        parse_obj_as(
+                            type_=PaymentRequiredErrorBody,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 403:
+                raise ForbiddenError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        ForbiddenErrorBody,
+                        parse_obj_as(
+                            type_=ForbiddenErrorBody,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 404:
+                raise NotFoundError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        typing.Any,
+                        parse_obj_as(
+                            type_=typing.Any,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 406:
+                raise NotAcceptableError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        NotAcceptableErrorBody,
+                        parse_obj_as(
+                            type_=NotAcceptableErrorBody,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 408:
+                raise RequestTimeoutError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        RequestTimeoutErrorBody,
+                        parse_obj_as(
+                            type_=RequestTimeoutErrorBody,  # type: ignore
                             object_=_response.json(),
                         ),
                     ),
@@ -30517,6 +31589,436 @@ class AsyncRawApifreaksApi:
             )
         raise ApiError(status_code=_response.status_code, headers=dict(_response.headers), body=_response_json)
 
+    async def email_validate_v2(
+        self,
+        *,
+        api_key: str,
+        email: str,
+        format: typing.Optional[EmailValidateV2RequestFormat] = None,
+        name: typing.Optional[str] = OMIT,
+        ip: typing.Optional[str] = OMIT,
+        request_options: typing.Optional[RequestOptions] = None,
+    ) -> AsyncHttpResponse[EmailValidateV2Response]:
+        """
+        Validates one email address and returns its deliverability status, reason, risk score, and domain, account and DNS details. Send `ip` to add geolocation and security data for that IP address.
+
+        Parameters
+        ----------
+        api_key : str
+            Your API key
+
+        email : str
+            The email address to check. A malformed address is not an error: it returns a 200 with `validSyntax` set to `false`.
+
+        format : typing.Optional[EmailValidateV2RequestFormat]
+            Response format: json or xml. Any other value returns a 406.
+
+        name : typing.Optional[str]
+            Optional label for record tracking, returned with the result.
+
+        ip : typing.Optional[str]
+            Optional IP address, IPv4 or IPv6, for geolocation and security data. Recommended: without it the risk score has no IP reputation in it.
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        AsyncHttpResponse[EmailValidateV2Response]
+            Success. An invalid or malformed address is also a 200: read `status`, `reason` and `validSyntax`. A check that could not finish has `success` set to `false`.
+        """
+        _response = await self._client_wrapper.httpx_client.request(
+            "v2.0/email-validation/single",
+            method="POST",
+            params={
+                "apiKey": api_key,
+                "format": format,
+            },
+            json={
+                "email": email,
+                "name": name,
+                "ip": ip,
+            },
+            headers={
+                "content-type": "application/json",
+            },
+            request_options=request_options,
+            omit=OMIT,
+        )
+        try:
+            if 200 <= _response.status_code < 300:
+                _data = typing.cast(
+                    EmailValidateV2Response,
+                    parse_obj_as(
+                        type_=EmailValidateV2Response,  # type: ignore
+                        object_=_response.json(),
+                    ),
+                )
+                return AsyncHttpResponse(response=_response, data=_data)
+            if _response.status_code == 400:
+                raise BadRequestError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        BadRequestErrorBody,
+                        parse_obj_as(
+                            type_=BadRequestErrorBody,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 401:
+                raise UnauthorizedError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        UnauthorizedErrorBody,
+                        parse_obj_as(
+                            type_=UnauthorizedErrorBody,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 402:
+                raise PaymentRequiredError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        PaymentRequiredErrorBody,
+                        parse_obj_as(
+                            type_=PaymentRequiredErrorBody,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 403:
+                raise ForbiddenError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        ForbiddenErrorBody,
+                        parse_obj_as(
+                            type_=ForbiddenErrorBody,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 404:
+                raise NotFoundError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        typing.Any,
+                        parse_obj_as(
+                            type_=typing.Any,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 406:
+                raise NotAcceptableError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        NotAcceptableErrorBody,
+                        parse_obj_as(
+                            type_=NotAcceptableErrorBody,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 408:
+                raise RequestTimeoutError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        RequestTimeoutErrorBody,
+                        parse_obj_as(
+                            type_=RequestTimeoutErrorBody,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 413:
+                raise ContentTooLargeError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        ContentTooLargeErrorBody,
+                        parse_obj_as(
+                            type_=ContentTooLargeErrorBody,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 429:
+                raise TooManyRequestsError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        TooManyRequestsErrorBody,
+                        parse_obj_as(
+                            type_=TooManyRequestsErrorBody,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 500:
+                raise InternalServerError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        InternalServerErrorBody,
+                        parse_obj_as(
+                            type_=InternalServerErrorBody,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 502:
+                raise BadGatewayError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        BadGatewayErrorBody,
+                        parse_obj_as(
+                            type_=BadGatewayErrorBody,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 503:
+                raise ServiceUnavailableError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        ServiceUnavailableErrorBody,
+                        parse_obj_as(
+                            type_=ServiceUnavailableErrorBody,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 504:
+                raise GatewayTimeoutError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        GatewayTimeoutErrorBody,
+                        parse_obj_as(
+                            type_=GatewayTimeoutErrorBody,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            _response_json = _response.json()
+        except JSONDecodeError:
+            raise ApiError(status_code=_response.status_code, headers=dict(_response.headers), body=_response.text)
+        except ValidationError as e:
+            raise ParsingError(
+                status_code=_response.status_code, headers=dict(_response.headers), body=_response.json(), cause=e
+            )
+        raise ApiError(status_code=_response.status_code, headers=dict(_response.headers), body=_response_json)
+
+    async def bulk_email_validate_v2(
+        self,
+        *,
+        api_key: str,
+        email_data: typing.Sequence[BulkEmailValidateV2RequestEmailDataItem],
+        format: typing.Optional[BulkEmailValidateV2RequestFormat] = None,
+        request_options: typing.Optional[RequestOptions] = None,
+    ) -> AsyncHttpResponse[BulkEmailValidateV2Response]:
+        """
+        Validates up to `100` email addresses and returns one result for each, in the same order as the request.
+
+        Parameters
+        ----------
+        api_key : str
+            Your API key
+
+        email_data : typing.Sequence[BulkEmailValidateV2RequestEmailDataItem]
+            Entries to check, from 1 to 100 per request. A null entry, or an entry with a missing or blank `email`, rejects the whole request with a 400.
+
+        format : typing.Optional[BulkEmailValidateV2RequestFormat]
+            Response format: json or xml. Any other value returns a 406.
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        AsyncHttpResponse[BulkEmailValidateV2Response]
+            Success. One result per entry, in the same order as the request. An invalid address, or a check that could not finish, is reported on its own result and does not affect the others.
+        """
+        _response = await self._client_wrapper.httpx_client.request(
+            "v2.0/email-validation/bulk",
+            method="POST",
+            params={
+                "apiKey": api_key,
+                "format": format,
+            },
+            json={
+                "emailData": convert_and_respect_annotation_metadata(
+                    object_=email_data,
+                    annotation=typing.Sequence[BulkEmailValidateV2RequestEmailDataItem],
+                    direction="write",
+                ),
+            },
+            headers={
+                "content-type": "application/json",
+            },
+            request_options=request_options,
+            omit=OMIT,
+        )
+        try:
+            if 200 <= _response.status_code < 300:
+                _data = typing.cast(
+                    BulkEmailValidateV2Response,
+                    parse_obj_as(
+                        type_=BulkEmailValidateV2Response,  # type: ignore
+                        object_=_response.json(),
+                    ),
+                )
+                return AsyncHttpResponse(response=_response, data=_data)
+            if _response.status_code == 400:
+                raise BadRequestError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        BadRequestErrorBody,
+                        parse_obj_as(
+                            type_=BadRequestErrorBody,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 401:
+                raise UnauthorizedError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        UnauthorizedErrorBody,
+                        parse_obj_as(
+                            type_=UnauthorizedErrorBody,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 402:
+                raise PaymentRequiredError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        PaymentRequiredErrorBody,
+                        parse_obj_as(
+                            type_=PaymentRequiredErrorBody,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 403:
+                raise ForbiddenError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        ForbiddenErrorBody,
+                        parse_obj_as(
+                            type_=ForbiddenErrorBody,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 404:
+                raise NotFoundError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        typing.Any,
+                        parse_obj_as(
+                            type_=typing.Any,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 406:
+                raise NotAcceptableError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        NotAcceptableErrorBody,
+                        parse_obj_as(
+                            type_=NotAcceptableErrorBody,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 408:
+                raise RequestTimeoutError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        RequestTimeoutErrorBody,
+                        parse_obj_as(
+                            type_=RequestTimeoutErrorBody,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 413:
+                raise ContentTooLargeError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        ContentTooLargeErrorBody,
+                        parse_obj_as(
+                            type_=ContentTooLargeErrorBody,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 429:
+                raise TooManyRequestsError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        TooManyRequestsErrorBody,
+                        parse_obj_as(
+                            type_=TooManyRequestsErrorBody,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 500:
+                raise InternalServerError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        InternalServerErrorBody,
+                        parse_obj_as(
+                            type_=InternalServerErrorBody,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 502:
+                raise BadGatewayError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        BadGatewayErrorBody,
+                        parse_obj_as(
+                            type_=BadGatewayErrorBody,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 503:
+                raise ServiceUnavailableError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        ServiceUnavailableErrorBody,
+                        parse_obj_as(
+                            type_=ServiceUnavailableErrorBody,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 504:
+                raise GatewayTimeoutError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        GatewayTimeoutErrorBody,
+                        parse_obj_as(
+                            type_=GatewayTimeoutErrorBody,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            _response_json = _response.json()
+        except JSONDecodeError:
+            raise ApiError(status_code=_response.status_code, headers=dict(_response.headers), body=_response.text)
+        except ValidationError as e:
+            raise ParsingError(
+                status_code=_response.status_code, headers=dict(_response.headers), body=_response.json(), cause=e
+            )
+        raise ApiError(status_code=_response.status_code, headers=dict(_response.headers), body=_response_json)
+
     async def phone_validate(
         self,
         *,
@@ -30645,6 +32147,17 @@ class AsyncRawApifreaksApi:
                         NotAcceptableErrorBody,
                         parse_obj_as(
                             type_=NotAcceptableErrorBody,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 408:
+                raise RequestTimeoutError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        RequestTimeoutErrorBody,
+                        parse_obj_as(
+                            type_=RequestTimeoutErrorBody,  # type: ignore
                             object_=_response.json(),
                         ),
                     ),
@@ -30833,6 +32346,17 @@ class AsyncRawApifreaksApi:
                         NotAcceptableErrorBody,
                         parse_obj_as(
                             type_=NotAcceptableErrorBody,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 408:
+                raise RequestTimeoutError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        RequestTimeoutErrorBody,
+                        parse_obj_as(
+                            type_=RequestTimeoutErrorBody,  # type: ignore
                             object_=_response.json(),
                         ),
                     ),
@@ -33586,6 +35110,610 @@ class AsyncRawApifreaksApi:
                         NotAcceptableErrorBody,
                         parse_obj_as(
                             type_=NotAcceptableErrorBody,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 413:
+                raise ContentTooLargeError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        ContentTooLargeErrorBody,
+                        parse_obj_as(
+                            type_=ContentTooLargeErrorBody,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 429:
+                raise TooManyRequestsError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        TooManyRequestsErrorBody,
+                        parse_obj_as(
+                            type_=TooManyRequestsErrorBody,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 500:
+                raise InternalServerError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        InternalServerErrorBody,
+                        parse_obj_as(
+                            type_=InternalServerErrorBody,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 503:
+                raise ServiceUnavailableError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        ServiceUnavailableErrorBody,
+                        parse_obj_as(
+                            type_=ServiceUnavailableErrorBody,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 504:
+                raise GatewayTimeoutError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        GatewayTimeoutErrorBody,
+                        parse_obj_as(
+                            type_=GatewayTimeoutErrorBody,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            _response_json = _response.json()
+        except JSONDecodeError:
+            raise ApiError(status_code=_response.status_code, headers=dict(_response.headers), body=_response.text)
+        except ValidationError as e:
+            raise ParsingError(
+                status_code=_response.status_code, headers=dict(_response.headers), body=_response.json(), cause=e
+            )
+        raise ApiError(status_code=_response.status_code, headers=dict(_response.headers), body=_response_json)
+
+    async def domain_availability_check_v2(
+        self,
+        *,
+        api_key: str,
+        domain: str,
+        format: typing.Optional[DomainAvailabilityCheckV2RequestFormat] = None,
+        source: typing.Optional[DomainAvailabilityCheckV2RequestSource] = None,
+        request_options: typing.Optional[RequestOptions] = None,
+    ) -> AsyncHttpResponse[DomainAvailabilityCheckV2Response]:
+        """
+        The Domain Search API is designed to simplify the process of finding available domain names across all top-level domains (TLDs) and second-level domains (SLDs).
+
+        Parameters
+        ----------
+        api_key : str
+            Your API key
+
+        domain : str
+            Domain name to check. Uppercase letters and surrounding spaces are accepted. A full URL or subdomain is reduced to the registrable domain, and internationalised names are returned in Punycode.
+
+        format : typing.Optional[DomainAvailabilityCheckV2RequestFormat]
+            Format of the response: json or xml.
+
+        source : typing.Optional[DomainAvailabilityCheckV2RequestSource]
+            Data source: dns (default) or whois. The value must be lowercase. whois can also return expiry_date and domain_status, and the two sources can disagree on availability itself: a name dns reports as AVAILABLE can be UNAVAILABLE in whois.
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        AsyncHttpResponse[DomainAvailabilityCheckV2Response]
+            Success
+        """
+        _response = await self._client_wrapper.httpx_client.request(
+            "v2.0/domain/availability",
+            method="GET",
+            params={
+                "apiKey": api_key,
+                "format": format,
+                "domain": domain,
+                "source": source,
+            },
+            request_options=request_options,
+        )
+        try:
+            if 200 <= _response.status_code < 300:
+                _data = typing.cast(
+                    DomainAvailabilityCheckV2Response,
+                    parse_obj_as(
+                        type_=DomainAvailabilityCheckV2Response,  # type: ignore
+                        object_=_response.json(),
+                    ),
+                )
+                return AsyncHttpResponse(response=_response, data=_data)
+            if _response.status_code == 400:
+                raise BadRequestError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        BadRequestErrorBody,
+                        parse_obj_as(
+                            type_=BadRequestErrorBody,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 401:
+                raise UnauthorizedError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        UnauthorizedErrorBody,
+                        parse_obj_as(
+                            type_=UnauthorizedErrorBody,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 402:
+                raise PaymentRequiredError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        PaymentRequiredErrorBody,
+                        parse_obj_as(
+                            type_=PaymentRequiredErrorBody,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 403:
+                raise ForbiddenError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        ForbiddenErrorBody,
+                        parse_obj_as(
+                            type_=ForbiddenErrorBody,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 404:
+                raise NotFoundError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        typing.Any,
+                        parse_obj_as(
+                            type_=typing.Any,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 406:
+                raise NotAcceptableError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        NotAcceptableErrorBody,
+                        parse_obj_as(
+                            type_=NotAcceptableErrorBody,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 408:
+                raise RequestTimeoutError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        RequestTimeoutErrorBody,
+                        parse_obj_as(
+                            type_=RequestTimeoutErrorBody,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 413:
+                raise ContentTooLargeError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        ContentTooLargeErrorBody,
+                        parse_obj_as(
+                            type_=ContentTooLargeErrorBody,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 429:
+                raise TooManyRequestsError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        TooManyRequestsErrorBody,
+                        parse_obj_as(
+                            type_=TooManyRequestsErrorBody,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 500:
+                raise InternalServerError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        InternalServerErrorBody,
+                        parse_obj_as(
+                            type_=InternalServerErrorBody,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 503:
+                raise ServiceUnavailableError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        ServiceUnavailableErrorBody,
+                        parse_obj_as(
+                            type_=ServiceUnavailableErrorBody,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 504:
+                raise GatewayTimeoutError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        GatewayTimeoutErrorBody,
+                        parse_obj_as(
+                            type_=GatewayTimeoutErrorBody,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            _response_json = _response.json()
+        except JSONDecodeError:
+            raise ApiError(status_code=_response.status_code, headers=dict(_response.headers), body=_response.text)
+        except ValidationError as e:
+            raise ParsingError(
+                status_code=_response.status_code, headers=dict(_response.headers), body=_response.json(), cause=e
+            )
+        raise ApiError(status_code=_response.status_code, headers=dict(_response.headers), body=_response_json)
+
+    async def bulk_domain_availability_check_v2(
+        self,
+        *,
+        api_key: str,
+        domain_names: typing.Sequence[str],
+        format: typing.Optional[BulkDomainAvailabilityCheckV2RequestFormat] = None,
+        source: typing.Optional[BulkDomainAvailabilityCheckV2RequestSource] = None,
+        request_options: typing.Optional[RequestOptions] = None,
+    ) -> AsyncHttpResponse[BulkDomainAvailabilityCheckV2Response]:
+        """
+        Check the availability of a list of domains. Up to `100 entries per request`, counted before repeats are removed. Each entry is trimmed, lowercased, reduced from a URL or subdomain to the registrable domain and converted to Punycode when it is internationalised. The same text sent twice returns one result. Two spellings of one domain return two results and are billed as two.
+
+        Parameters
+        ----------
+        api_key : str
+            Your API key
+
+        domain_names : typing.Sequence[str]
+            List of domain names to check. Maximum 100 domains per request.
+
+        format : typing.Optional[BulkDomainAvailabilityCheckV2RequestFormat]
+            Format of the response: json or xml.
+
+        source : typing.Optional[BulkDomainAvailabilityCheckV2RequestSource]
+            Data source: dns (default) or whois. whois can also return expiry_date and domain_status, and the two sources can disagree on availability itself: a name dns reports as AVAILABLE can be UNAVAILABLE in whois.
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        AsyncHttpResponse[BulkDomainAvailabilityCheckV2Response]
+            Success: every domain was processed. Order is not guaranteed. Exact duplicates return one result, and empty strings sent with other names are skipped.
+        """
+        _response = await self._client_wrapper.httpx_client.request(
+            "v2.0/domain/availability",
+            method="POST",
+            params={
+                "apiKey": api_key,
+                "format": format,
+                "source": source,
+            },
+            json={
+                "domainNames": domain_names,
+            },
+            headers={
+                "content-type": "application/json",
+            },
+            request_options=request_options,
+            omit=OMIT,
+        )
+        try:
+            if 200 <= _response.status_code < 300:
+                _data = typing.cast(
+                    BulkDomainAvailabilityCheckV2Response,
+                    parse_obj_as(
+                        type_=BulkDomainAvailabilityCheckV2Response,  # type: ignore
+                        object_=_response.json(),
+                    ),
+                )
+                return AsyncHttpResponse(response=_response, data=_data)
+            if _response.status_code == 400:
+                raise BadRequestError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        BadRequestErrorBody,
+                        parse_obj_as(
+                            type_=BadRequestErrorBody,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 401:
+                raise UnauthorizedError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        UnauthorizedErrorBody,
+                        parse_obj_as(
+                            type_=UnauthorizedErrorBody,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 402:
+                raise PaymentRequiredError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        PaymentRequiredErrorBody,
+                        parse_obj_as(
+                            type_=PaymentRequiredErrorBody,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 403:
+                raise ForbiddenError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        ForbiddenErrorBody,
+                        parse_obj_as(
+                            type_=ForbiddenErrorBody,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 404:
+                raise NotFoundError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        typing.Any,
+                        parse_obj_as(
+                            type_=typing.Any,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 406:
+                raise NotAcceptableError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        NotAcceptableErrorBody,
+                        parse_obj_as(
+                            type_=NotAcceptableErrorBody,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 413:
+                raise ContentTooLargeError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        ContentTooLargeErrorBody,
+                        parse_obj_as(
+                            type_=ContentTooLargeErrorBody,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 429:
+                raise TooManyRequestsError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        TooManyRequestsErrorBody,
+                        parse_obj_as(
+                            type_=TooManyRequestsErrorBody,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 500:
+                raise InternalServerError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        InternalServerErrorBody,
+                        parse_obj_as(
+                            type_=InternalServerErrorBody,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 502:
+                raise BadGatewayError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        BadGatewayErrorBody,
+                        parse_obj_as(
+                            type_=BadGatewayErrorBody,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 503:
+                raise ServiceUnavailableError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        ServiceUnavailableErrorBody,
+                        parse_obj_as(
+                            type_=ServiceUnavailableErrorBody,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 504:
+                raise GatewayTimeoutError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        GatewayTimeoutErrorBody,
+                        parse_obj_as(
+                            type_=GatewayTimeoutErrorBody,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            _response_json = _response.json()
+        except JSONDecodeError:
+            raise ApiError(status_code=_response.status_code, headers=dict(_response.headers), body=_response.text)
+        except ValidationError as e:
+            raise ParsingError(
+                status_code=_response.status_code, headers=dict(_response.headers), body=_response.json(), cause=e
+            )
+        raise ApiError(status_code=_response.status_code, headers=dict(_response.headers), body=_response_json)
+
+    async def domain_availability_suggestions_v2(
+        self,
+        *,
+        api_key: str,
+        domain: str,
+        format: typing.Optional[DomainAvailabilitySuggestionsV2RequestFormat] = None,
+        source: typing.Optional[DomainAvailabilitySuggestionsV2RequestSource] = None,
+        sug: typing.Optional[bool] = None,
+        count: typing.Optional[int] = None,
+        request_options: typing.Optional[RequestOptions] = None,
+    ) -> AsyncHttpResponse[DomainAvailabilitySuggestionsV2Response]:
+        """
+        The Domain Search API is designed to simplify the process of finding available domain names across all top-level domains (TLDs) and second-level domains (SLDs).
+
+        Parameters
+        ----------
+        api_key : str
+            Your API key
+
+        domain : str
+            Domain name to check and build suggestions from. Uppercase letters and surrounding spaces are accepted. A full URL or subdomain is reduced to the registrable domain, and internationalised names are returned in Punycode.
+
+        format : typing.Optional[DomainAvailabilitySuggestionsV2RequestFormat]
+            Format of the response: json or xml.
+
+        source : typing.Optional[DomainAvailabilitySuggestionsV2RequestSource]
+            Data source: dns (default) or whois. The value must be lowercase. whois can also return expiry_date and domain_status, and the two sources can disagree on availability itself: a name dns reports as AVAILABLE can be UNAVAILABLE in whois.
+
+        sug : typing.Optional[bool]
+            Omit it, or send true, to get an array of suggested domains. Any other value (false, 0, an empty string) returns a single result for exactly the given domain.
+
+        count : typing.Optional[int]
+            Number of suggestions, a whole number from 1 to 100. At least 5 are returned for lower values. 0, negative, decimal or non-numeric values and values over 100 return 400.
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        AsyncHttpResponse[DomainAvailabilitySuggestionsV2Response]
+            Success. An array of suggestions, or a single result when sug is not true.
+        """
+        _response = await self._client_wrapper.httpx_client.request(
+            "v2.0/domain/availability/suggestions",
+            method="GET",
+            params={
+                "apiKey": api_key,
+                "format": format,
+                "domain": domain,
+                "source": source,
+                "sug": sug,
+                "count": count,
+            },
+            request_options=request_options,
+        )
+        try:
+            if 200 <= _response.status_code < 300:
+                _data = typing.cast(
+                    DomainAvailabilitySuggestionsV2Response,
+                    parse_obj_as(
+                        type_=DomainAvailabilitySuggestionsV2Response,  # type: ignore
+                        object_=_response.json(),
+                    ),
+                )
+                return AsyncHttpResponse(response=_response, data=_data)
+            if _response.status_code == 400:
+                raise BadRequestError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        BadRequestErrorBody,
+                        parse_obj_as(
+                            type_=BadRequestErrorBody,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 401:
+                raise UnauthorizedError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        UnauthorizedErrorBody,
+                        parse_obj_as(
+                            type_=UnauthorizedErrorBody,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 402:
+                raise PaymentRequiredError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        PaymentRequiredErrorBody,
+                        parse_obj_as(
+                            type_=PaymentRequiredErrorBody,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 403:
+                raise ForbiddenError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        ForbiddenErrorBody,
+                        parse_obj_as(
+                            type_=ForbiddenErrorBody,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 404:
+                raise NotFoundError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        typing.Any,
+                        parse_obj_as(
+                            type_=typing.Any,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 406:
+                raise NotAcceptableError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        NotAcceptableErrorBody,
+                        parse_obj_as(
+                            type_=NotAcceptableErrorBody,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 408:
+                raise RequestTimeoutError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        RequestTimeoutErrorBody,
+                        parse_obj_as(
+                            type_=RequestTimeoutErrorBody,  # type: ignore
                             object_=_response.json(),
                         ),
                     ),
