@@ -49,6 +49,7 @@ if typing.TYPE_CHECKING:
     from .astronomy_lookup_v2response_astronomy_evening import AstronomyLookupV2ResponseAstronomyEvening
     from .astronomy_lookup_v2response_astronomy_morning import AstronomyLookupV2ResponseAstronomyMorning
     from .astronomy_lookup_v2response_location import AstronomyLookupV2ResponseLocation
+    from .bad_gateway_error_body import BadGatewayErrorBody
     from .bad_request_error_body import BadRequestErrorBody
     from .bulk_current_weather_request_format import BulkCurrentWeatherRequestFormat
     from .bulk_current_weather_request_locations_item import BulkCurrentWeatherRequestLocationsItem
@@ -99,6 +100,18 @@ if typing.TYPE_CHECKING:
     )
     from .bulk_domain_availability_check_response_bulk_domain_available_response_item import (
         BulkDomainAvailabilityCheckResponseBulkDomainAvailableResponseItem,
+    )
+    from .bulk_domain_availability_check_v2request_format import BulkDomainAvailabilityCheckV2RequestFormat
+    from .bulk_domain_availability_check_v2request_source import BulkDomainAvailabilityCheckV2RequestSource
+    from .bulk_domain_availability_check_v2response import BulkDomainAvailabilityCheckV2Response
+    from .bulk_domain_availability_check_v2response_bulk_domain_availability_response_item import (
+        BulkDomainAvailabilityCheckV2ResponseBulkDomainAvailabilityResponseItem,
+    )
+    from .bulk_domain_availability_check_v2response_bulk_domain_availability_response_item_availability import (
+        BulkDomainAvailabilityCheckV2ResponseBulkDomainAvailabilityResponseItemAvailability,
+    )
+    from .bulk_domain_availability_check_v2response_bulk_domain_availability_response_item_lifecycle_stage import (
+        BulkDomainAvailabilityCheckV2ResponseBulkDomainAvailabilityResponseItemLifecycleStage,
     )
     from .bulk_domain_dns_lookup_request_format import BulkDomainDnsLookupRequestFormat
     from .bulk_domain_dns_lookup_response import BulkDomainDnsLookupResponse
@@ -249,6 +262,38 @@ if typing.TYPE_CHECKING:
     )
     from .bulk_email_validate_response_email_response_item_valid_email import (
         BulkEmailValidateResponseEmailResponseItemValidEmail,
+    )
+    from .bulk_email_validate_v2request_email_data_item import BulkEmailValidateV2RequestEmailDataItem
+    from .bulk_email_validate_v2request_format import BulkEmailValidateV2RequestFormat
+    from .bulk_email_validate_v2response import BulkEmailValidateV2Response
+    from .bulk_email_validate_v2response_email_response_item import BulkEmailValidateV2ResponseEmailResponseItem
+    from .bulk_email_validate_v2response_email_response_item_account import (
+        BulkEmailValidateV2ResponseEmailResponseItemAccount,
+    )
+    from .bulk_email_validate_v2response_email_response_item_address import (
+        BulkEmailValidateV2ResponseEmailResponseItemAddress,
+    )
+    from .bulk_email_validate_v2response_email_response_item_address_location import (
+        BulkEmailValidateV2ResponseEmailResponseItemAddressLocation,
+    )
+    from .bulk_email_validate_v2response_email_response_item_address_security import (
+        BulkEmailValidateV2ResponseEmailResponseItemAddressSecurity,
+    )
+    from .bulk_email_validate_v2response_email_response_item_dns import BulkEmailValidateV2ResponseEmailResponseItemDns
+    from .bulk_email_validate_v2response_email_response_item_domain import (
+        BulkEmailValidateV2ResponseEmailResponseItemDomain,
+    )
+    from .bulk_email_validate_v2response_email_response_item_domain_alias_type import (
+        BulkEmailValidateV2ResponseEmailResponseItemDomainAliasType,
+    )
+    from .bulk_email_validate_v2response_email_response_item_reason import (
+        BulkEmailValidateV2ResponseEmailResponseItemReason,
+    )
+    from .bulk_email_validate_v2response_email_response_item_risk_level import (
+        BulkEmailValidateV2ResponseEmailResponseItemRiskLevel,
+    )
+    from .bulk_email_validate_v2response_email_response_item_status import (
+        BulkEmailValidateV2ResponseEmailResponseItemStatus,
     )
     from .bulk_geolocation_lookup_request_format import BulkGeolocationLookupRequestFormat
     from .bulk_geolocation_lookup_response_item import BulkGeolocationLookupResponseItem
@@ -463,6 +508,11 @@ if typing.TYPE_CHECKING:
     from .domain_availability_check_request_format import DomainAvailabilityCheckRequestFormat
     from .domain_availability_check_request_source import DomainAvailabilityCheckRequestSource
     from .domain_availability_check_response import DomainAvailabilityCheckResponse
+    from .domain_availability_check_v2request_format import DomainAvailabilityCheckV2RequestFormat
+    from .domain_availability_check_v2request_source import DomainAvailabilityCheckV2RequestSource
+    from .domain_availability_check_v2response import DomainAvailabilityCheckV2Response
+    from .domain_availability_check_v2response_availability import DomainAvailabilityCheckV2ResponseAvailability
+    from .domain_availability_check_v2response_lifecycle_stage import DomainAvailabilityCheckV2ResponseLifecycleStage
     from .domain_availability_suggestions_request_format import DomainAvailabilitySuggestionsRequestFormat
     from .domain_availability_suggestions_request_source import DomainAvailabilitySuggestionsRequestSource
     from .domain_availability_suggestions_response import DomainAvailabilitySuggestionsResponse
@@ -472,6 +522,30 @@ if typing.TYPE_CHECKING:
     )
     from .domain_availability_suggestions_response_domain_available_response_domain_available_response_item import (
         DomainAvailabilitySuggestionsResponseDomainAvailableResponseDomainAvailableResponseItem,
+    )
+    from .domain_availability_suggestions_v2request_format import DomainAvailabilitySuggestionsV2RequestFormat
+    from .domain_availability_suggestions_v2request_source import DomainAvailabilitySuggestionsV2RequestSource
+    from .domain_availability_suggestions_v2response import DomainAvailabilitySuggestionsV2Response
+    from .domain_availability_suggestions_v2response_availability import (
+        DomainAvailabilitySuggestionsV2ResponseAvailability,
+    )
+    from .domain_availability_suggestions_v2response_availability_availability import (
+        DomainAvailabilitySuggestionsV2ResponseAvailabilityAvailability,
+    )
+    from .domain_availability_suggestions_v2response_availability_lifecycle_stage import (
+        DomainAvailabilitySuggestionsV2ResponseAvailabilityLifecycleStage,
+    )
+    from .domain_availability_suggestions_v2response_domain_available_response import (
+        DomainAvailabilitySuggestionsV2ResponseDomainAvailableResponse,
+    )
+    from .domain_availability_suggestions_v2response_domain_available_response_domain_available_response_item import (
+        DomainAvailabilitySuggestionsV2ResponseDomainAvailableResponseDomainAvailableResponseItem,
+    )
+    from .domain_availability_suggestions_v2response_domain_available_response_domain_available_response_item_availability import (
+        DomainAvailabilitySuggestionsV2ResponseDomainAvailableResponseDomainAvailableResponseItemAvailability,
+    )
+    from .domain_availability_suggestions_v2response_domain_available_response_domain_available_response_item_lifecycle_stage import (
+        DomainAvailabilitySuggestionsV2ResponseDomainAvailableResponseDomainAvailableResponseItemLifecycleStage,
     )
     from .domain_dns_history_request_format import DomainDnsHistoryRequestFormat
     from .domain_dns_history_response import DomainDnsHistoryResponse
@@ -849,6 +923,18 @@ if typing.TYPE_CHECKING:
     from .email_validate_response_dns import EmailValidateResponseDns
     from .email_validate_response_domain import EmailValidateResponseDomain
     from .email_validate_response_valid_email import EmailValidateResponseValidEmail
+    from .email_validate_v2request_format import EmailValidateV2RequestFormat
+    from .email_validate_v2response import EmailValidateV2Response
+    from .email_validate_v2response_account import EmailValidateV2ResponseAccount
+    from .email_validate_v2response_address import EmailValidateV2ResponseAddress
+    from .email_validate_v2response_address_location import EmailValidateV2ResponseAddressLocation
+    from .email_validate_v2response_address_security import EmailValidateV2ResponseAddressSecurity
+    from .email_validate_v2response_dns import EmailValidateV2ResponseDns
+    from .email_validate_v2response_domain import EmailValidateV2ResponseDomain
+    from .email_validate_v2response_domain_alias_type import EmailValidateV2ResponseDomainAliasType
+    from .email_validate_v2response_reason import EmailValidateV2ResponseReason
+    from .email_validate_v2response_risk_level import EmailValidateV2ResponseRiskLevel
+    from .email_validate_v2response_status import EmailValidateV2ResponseStatus
     from .flood_forecast_request_format import FloodForecastRequestFormat
     from .flood_forecast_request_precision import FloodForecastRequestPrecision
     from .flood_forecast_response import FloodForecastResponse
@@ -992,6 +1078,9 @@ if typing.TYPE_CHECKING:
     from .not_acceptable_error_body import NotAcceptableErrorBody
     from .not_found_error_body import NotFoundErrorBody
     from .not_found_error_body_unresolved_value import NotFoundErrorBodyUnresolvedValue
+    from .ocr_predict_request_model import OcrPredictRequestModel
+    from .ocr_predict_response import OcrPredictResponse
+    from .ocr_predict_response_ocr_text_item import OcrPredictResponseOcrTextItem
     from .payment_required_error_body import PaymentRequiredErrorBody
     from .pdf_compress_request_compression_level import PdfCompressRequestCompressionLevel
     from .pdf_compress_request_format import PdfCompressRequestFormat
@@ -1266,6 +1355,7 @@ _dynamic_imports: typing.Dict[str, str] = {
     "AstronomyLookupV2ResponseAstronomyEvening": ".astronomy_lookup_v2response_astronomy_evening",
     "AstronomyLookupV2ResponseAstronomyMorning": ".astronomy_lookup_v2response_astronomy_morning",
     "AstronomyLookupV2ResponseLocation": ".astronomy_lookup_v2response_location",
+    "BadGatewayErrorBody": ".bad_gateway_error_body",
     "BadRequestErrorBody": ".bad_request_error_body",
     "BulkCurrentWeatherRequestFormat": ".bulk_current_weather_request_format",
     "BulkCurrentWeatherRequestLocationsItem": ".bulk_current_weather_request_locations_item",
@@ -1293,6 +1383,12 @@ _dynamic_imports: typing.Dict[str, str] = {
     "BulkDomainAvailabilityCheckResponse": ".bulk_domain_availability_check_response",
     "BulkDomainAvailabilityCheckResponseBulkDomainAvailabilityResponseItem": ".bulk_domain_availability_check_response_bulk_domain_availability_response_item",
     "BulkDomainAvailabilityCheckResponseBulkDomainAvailableResponseItem": ".bulk_domain_availability_check_response_bulk_domain_available_response_item",
+    "BulkDomainAvailabilityCheckV2RequestFormat": ".bulk_domain_availability_check_v2request_format",
+    "BulkDomainAvailabilityCheckV2RequestSource": ".bulk_domain_availability_check_v2request_source",
+    "BulkDomainAvailabilityCheckV2Response": ".bulk_domain_availability_check_v2response",
+    "BulkDomainAvailabilityCheckV2ResponseBulkDomainAvailabilityResponseItem": ".bulk_domain_availability_check_v2response_bulk_domain_availability_response_item",
+    "BulkDomainAvailabilityCheckV2ResponseBulkDomainAvailabilityResponseItemAvailability": ".bulk_domain_availability_check_v2response_bulk_domain_availability_response_item_availability",
+    "BulkDomainAvailabilityCheckV2ResponseBulkDomainAvailabilityResponseItemLifecycleStage": ".bulk_domain_availability_check_v2response_bulk_domain_availability_response_item_lifecycle_stage",
     "BulkDomainDnsLookupRequestFormat": ".bulk_domain_dns_lookup_request_format",
     "BulkDomainDnsLookupResponse": ".bulk_domain_dns_lookup_response",
     "BulkDomainDnsLookupResponseBulkDnsInfoItem": ".bulk_domain_dns_lookup_response_bulk_dns_info_item",
@@ -1351,6 +1447,20 @@ _dynamic_imports: typing.Dict[str, str] = {
     "BulkEmailValidateResponseEmailResponseItemDns": ".bulk_email_validate_response_email_response_item_dns",
     "BulkEmailValidateResponseEmailResponseItemDomain": ".bulk_email_validate_response_email_response_item_domain",
     "BulkEmailValidateResponseEmailResponseItemValidEmail": ".bulk_email_validate_response_email_response_item_valid_email",
+    "BulkEmailValidateV2RequestEmailDataItem": ".bulk_email_validate_v2request_email_data_item",
+    "BulkEmailValidateV2RequestFormat": ".bulk_email_validate_v2request_format",
+    "BulkEmailValidateV2Response": ".bulk_email_validate_v2response",
+    "BulkEmailValidateV2ResponseEmailResponseItem": ".bulk_email_validate_v2response_email_response_item",
+    "BulkEmailValidateV2ResponseEmailResponseItemAccount": ".bulk_email_validate_v2response_email_response_item_account",
+    "BulkEmailValidateV2ResponseEmailResponseItemAddress": ".bulk_email_validate_v2response_email_response_item_address",
+    "BulkEmailValidateV2ResponseEmailResponseItemAddressLocation": ".bulk_email_validate_v2response_email_response_item_address_location",
+    "BulkEmailValidateV2ResponseEmailResponseItemAddressSecurity": ".bulk_email_validate_v2response_email_response_item_address_security",
+    "BulkEmailValidateV2ResponseEmailResponseItemDns": ".bulk_email_validate_v2response_email_response_item_dns",
+    "BulkEmailValidateV2ResponseEmailResponseItemDomain": ".bulk_email_validate_v2response_email_response_item_domain",
+    "BulkEmailValidateV2ResponseEmailResponseItemDomainAliasType": ".bulk_email_validate_v2response_email_response_item_domain_alias_type",
+    "BulkEmailValidateV2ResponseEmailResponseItemReason": ".bulk_email_validate_v2response_email_response_item_reason",
+    "BulkEmailValidateV2ResponseEmailResponseItemRiskLevel": ".bulk_email_validate_v2response_email_response_item_risk_level",
+    "BulkEmailValidateV2ResponseEmailResponseItemStatus": ".bulk_email_validate_v2response_email_response_item_status",
     "BulkGeolocationLookupRequestFormat": ".bulk_geolocation_lookup_request_format",
     "BulkGeolocationLookupResponseItem": ".bulk_geolocation_lookup_response_item",
     "BulkGeolocationLookupResponseItemAbuseItem": ".bulk_geolocation_lookup_response_item_abuse_item",
@@ -1522,12 +1632,27 @@ _dynamic_imports: typing.Dict[str, str] = {
     "DomainAvailabilityCheckRequestFormat": ".domain_availability_check_request_format",
     "DomainAvailabilityCheckRequestSource": ".domain_availability_check_request_source",
     "DomainAvailabilityCheckResponse": ".domain_availability_check_response",
+    "DomainAvailabilityCheckV2RequestFormat": ".domain_availability_check_v2request_format",
+    "DomainAvailabilityCheckV2RequestSource": ".domain_availability_check_v2request_source",
+    "DomainAvailabilityCheckV2Response": ".domain_availability_check_v2response",
+    "DomainAvailabilityCheckV2ResponseAvailability": ".domain_availability_check_v2response_availability",
+    "DomainAvailabilityCheckV2ResponseLifecycleStage": ".domain_availability_check_v2response_lifecycle_stage",
     "DomainAvailabilitySuggestionsRequestFormat": ".domain_availability_suggestions_request_format",
     "DomainAvailabilitySuggestionsRequestSource": ".domain_availability_suggestions_request_source",
     "DomainAvailabilitySuggestionsResponse": ".domain_availability_suggestions_response",
     "DomainAvailabilitySuggestionsResponseDomain": ".domain_availability_suggestions_response_domain",
     "DomainAvailabilitySuggestionsResponseDomainAvailableResponse": ".domain_availability_suggestions_response_domain_available_response",
     "DomainAvailabilitySuggestionsResponseDomainAvailableResponseDomainAvailableResponseItem": ".domain_availability_suggestions_response_domain_available_response_domain_available_response_item",
+    "DomainAvailabilitySuggestionsV2RequestFormat": ".domain_availability_suggestions_v2request_format",
+    "DomainAvailabilitySuggestionsV2RequestSource": ".domain_availability_suggestions_v2request_source",
+    "DomainAvailabilitySuggestionsV2Response": ".domain_availability_suggestions_v2response",
+    "DomainAvailabilitySuggestionsV2ResponseAvailability": ".domain_availability_suggestions_v2response_availability",
+    "DomainAvailabilitySuggestionsV2ResponseAvailabilityAvailability": ".domain_availability_suggestions_v2response_availability_availability",
+    "DomainAvailabilitySuggestionsV2ResponseAvailabilityLifecycleStage": ".domain_availability_suggestions_v2response_availability_lifecycle_stage",
+    "DomainAvailabilitySuggestionsV2ResponseDomainAvailableResponse": ".domain_availability_suggestions_v2response_domain_available_response",
+    "DomainAvailabilitySuggestionsV2ResponseDomainAvailableResponseDomainAvailableResponseItem": ".domain_availability_suggestions_v2response_domain_available_response_domain_available_response_item",
+    "DomainAvailabilitySuggestionsV2ResponseDomainAvailableResponseDomainAvailableResponseItemAvailability": ".domain_availability_suggestions_v2response_domain_available_response_domain_available_response_item_availability",
+    "DomainAvailabilitySuggestionsV2ResponseDomainAvailableResponseDomainAvailableResponseItemLifecycleStage": ".domain_availability_suggestions_v2response_domain_available_response_domain_available_response_item_lifecycle_stage",
     "DomainDnsHistoryRequestFormat": ".domain_dns_history_request_format",
     "DomainDnsHistoryResponse": ".domain_dns_history_response",
     "DomainDnsHistoryResponseHistoricalDnsRecordsItem": ".domain_dns_history_response_historical_dns_records_item",
@@ -1706,6 +1831,18 @@ _dynamic_imports: typing.Dict[str, str] = {
     "EmailValidateResponseDns": ".email_validate_response_dns",
     "EmailValidateResponseDomain": ".email_validate_response_domain",
     "EmailValidateResponseValidEmail": ".email_validate_response_valid_email",
+    "EmailValidateV2RequestFormat": ".email_validate_v2request_format",
+    "EmailValidateV2Response": ".email_validate_v2response",
+    "EmailValidateV2ResponseAccount": ".email_validate_v2response_account",
+    "EmailValidateV2ResponseAddress": ".email_validate_v2response_address",
+    "EmailValidateV2ResponseAddressLocation": ".email_validate_v2response_address_location",
+    "EmailValidateV2ResponseAddressSecurity": ".email_validate_v2response_address_security",
+    "EmailValidateV2ResponseDns": ".email_validate_v2response_dns",
+    "EmailValidateV2ResponseDomain": ".email_validate_v2response_domain",
+    "EmailValidateV2ResponseDomainAliasType": ".email_validate_v2response_domain_alias_type",
+    "EmailValidateV2ResponseReason": ".email_validate_v2response_reason",
+    "EmailValidateV2ResponseRiskLevel": ".email_validate_v2response_risk_level",
+    "EmailValidateV2ResponseStatus": ".email_validate_v2response_status",
     "FloodForecastRequestFormat": ".flood_forecast_request_format",
     "FloodForecastRequestPrecision": ".flood_forecast_request_precision",
     "FloodForecastResponse": ".flood_forecast_response",
@@ -1843,6 +1980,9 @@ _dynamic_imports: typing.Dict[str, str] = {
     "NotAcceptableErrorBody": ".not_acceptable_error_body",
     "NotFoundErrorBody": ".not_found_error_body",
     "NotFoundErrorBodyUnresolvedValue": ".not_found_error_body_unresolved_value",
+    "OcrPredictRequestModel": ".ocr_predict_request_model",
+    "OcrPredictResponse": ".ocr_predict_response",
+    "OcrPredictResponseOcrTextItem": ".ocr_predict_response_ocr_text_item",
     "PaymentRequiredErrorBody": ".payment_required_error_body",
     "PdfCompressRequestCompressionLevel": ".pdf_compress_request_compression_level",
     "PdfCompressRequestFormat": ".pdf_compress_request_format",
@@ -2101,6 +2241,7 @@ __all__ = [
     "AstronomyLookupV2ResponseAstronomyEvening",
     "AstronomyLookupV2ResponseAstronomyMorning",
     "AstronomyLookupV2ResponseLocation",
+    "BadGatewayErrorBody",
     "BadRequestErrorBody",
     "BulkCurrentWeatherRequestFormat",
     "BulkCurrentWeatherRequestLocationsItem",
@@ -2128,6 +2269,12 @@ __all__ = [
     "BulkDomainAvailabilityCheckResponse",
     "BulkDomainAvailabilityCheckResponseBulkDomainAvailabilityResponseItem",
     "BulkDomainAvailabilityCheckResponseBulkDomainAvailableResponseItem",
+    "BulkDomainAvailabilityCheckV2RequestFormat",
+    "BulkDomainAvailabilityCheckV2RequestSource",
+    "BulkDomainAvailabilityCheckV2Response",
+    "BulkDomainAvailabilityCheckV2ResponseBulkDomainAvailabilityResponseItem",
+    "BulkDomainAvailabilityCheckV2ResponseBulkDomainAvailabilityResponseItemAvailability",
+    "BulkDomainAvailabilityCheckV2ResponseBulkDomainAvailabilityResponseItemLifecycleStage",
     "BulkDomainDnsLookupRequestFormat",
     "BulkDomainDnsLookupResponse",
     "BulkDomainDnsLookupResponseBulkDnsInfoItem",
@@ -2186,6 +2333,20 @@ __all__ = [
     "BulkEmailValidateResponseEmailResponseItemDns",
     "BulkEmailValidateResponseEmailResponseItemDomain",
     "BulkEmailValidateResponseEmailResponseItemValidEmail",
+    "BulkEmailValidateV2RequestEmailDataItem",
+    "BulkEmailValidateV2RequestFormat",
+    "BulkEmailValidateV2Response",
+    "BulkEmailValidateV2ResponseEmailResponseItem",
+    "BulkEmailValidateV2ResponseEmailResponseItemAccount",
+    "BulkEmailValidateV2ResponseEmailResponseItemAddress",
+    "BulkEmailValidateV2ResponseEmailResponseItemAddressLocation",
+    "BulkEmailValidateV2ResponseEmailResponseItemAddressSecurity",
+    "BulkEmailValidateV2ResponseEmailResponseItemDns",
+    "BulkEmailValidateV2ResponseEmailResponseItemDomain",
+    "BulkEmailValidateV2ResponseEmailResponseItemDomainAliasType",
+    "BulkEmailValidateV2ResponseEmailResponseItemReason",
+    "BulkEmailValidateV2ResponseEmailResponseItemRiskLevel",
+    "BulkEmailValidateV2ResponseEmailResponseItemStatus",
     "BulkGeolocationLookupRequestFormat",
     "BulkGeolocationLookupResponseItem",
     "BulkGeolocationLookupResponseItemAbuseItem",
@@ -2357,12 +2518,27 @@ __all__ = [
     "DomainAvailabilityCheckRequestFormat",
     "DomainAvailabilityCheckRequestSource",
     "DomainAvailabilityCheckResponse",
+    "DomainAvailabilityCheckV2RequestFormat",
+    "DomainAvailabilityCheckV2RequestSource",
+    "DomainAvailabilityCheckV2Response",
+    "DomainAvailabilityCheckV2ResponseAvailability",
+    "DomainAvailabilityCheckV2ResponseLifecycleStage",
     "DomainAvailabilitySuggestionsRequestFormat",
     "DomainAvailabilitySuggestionsRequestSource",
     "DomainAvailabilitySuggestionsResponse",
     "DomainAvailabilitySuggestionsResponseDomain",
     "DomainAvailabilitySuggestionsResponseDomainAvailableResponse",
     "DomainAvailabilitySuggestionsResponseDomainAvailableResponseDomainAvailableResponseItem",
+    "DomainAvailabilitySuggestionsV2RequestFormat",
+    "DomainAvailabilitySuggestionsV2RequestSource",
+    "DomainAvailabilitySuggestionsV2Response",
+    "DomainAvailabilitySuggestionsV2ResponseAvailability",
+    "DomainAvailabilitySuggestionsV2ResponseAvailabilityAvailability",
+    "DomainAvailabilitySuggestionsV2ResponseAvailabilityLifecycleStage",
+    "DomainAvailabilitySuggestionsV2ResponseDomainAvailableResponse",
+    "DomainAvailabilitySuggestionsV2ResponseDomainAvailableResponseDomainAvailableResponseItem",
+    "DomainAvailabilitySuggestionsV2ResponseDomainAvailableResponseDomainAvailableResponseItemAvailability",
+    "DomainAvailabilitySuggestionsV2ResponseDomainAvailableResponseDomainAvailableResponseItemLifecycleStage",
     "DomainDnsHistoryRequestFormat",
     "DomainDnsHistoryResponse",
     "DomainDnsHistoryResponseHistoricalDnsRecordsItem",
@@ -2541,6 +2717,18 @@ __all__ = [
     "EmailValidateResponseDns",
     "EmailValidateResponseDomain",
     "EmailValidateResponseValidEmail",
+    "EmailValidateV2RequestFormat",
+    "EmailValidateV2Response",
+    "EmailValidateV2ResponseAccount",
+    "EmailValidateV2ResponseAddress",
+    "EmailValidateV2ResponseAddressLocation",
+    "EmailValidateV2ResponseAddressSecurity",
+    "EmailValidateV2ResponseDns",
+    "EmailValidateV2ResponseDomain",
+    "EmailValidateV2ResponseDomainAliasType",
+    "EmailValidateV2ResponseReason",
+    "EmailValidateV2ResponseRiskLevel",
+    "EmailValidateV2ResponseStatus",
     "FloodForecastRequestFormat",
     "FloodForecastRequestPrecision",
     "FloodForecastResponse",
@@ -2678,6 +2866,9 @@ __all__ = [
     "NotAcceptableErrorBody",
     "NotFoundErrorBody",
     "NotFoundErrorBodyUnresolvedValue",
+    "OcrPredictRequestModel",
+    "OcrPredictResponse",
+    "OcrPredictResponseOcrTextItem",
     "PaymentRequiredErrorBody",
     "PdfCompressRequestCompressionLevel",
     "PdfCompressRequestFormat",

@@ -10,6 +10,8 @@ from contextlib import asynccontextmanager, contextmanager
 from random import random
 
 import httpx
+
+from .api_error import ApiError
 from .file import File, convert_file_dict_to_httpx_tuples
 from .force_multipart import FORCE_MULTIPART
 from .jsonable_encoder import jsonable_encoder
@@ -200,6 +202,35 @@ def _parse_x_ratelimit_reset(response_headers: httpx.Headers) -> typing.Optional
         pass
 
     return None
+
+
+# Patched (fix_python_transport_errors.py, PY-TRANSPORT): httpx failures (timeouts, refused
+# connections, DNS errors, a malformed base URL) used to escape `except ApiError`.
+_TRANSPORT_ERROR_TYPES: typing.Dict[type, type] = {}
+
+
+def _as_api_error(error: Exception) -> Exception:
+    """Returns `error` itself, re-typed so that it is also an ApiError.
+
+    The new type subclasses the original httpx type first, so existing `except httpx.X`
+    handlers, `str(error)` and `error.request` behave exactly as before.
+    """
+    original = type(error)
+    if issubclass(original, ApiError):
+        return error
+    combined = _TRANSPORT_ERROR_TYPES.get(original)
+    if combined is None:
+        combined = type(original.__name__, (original, ApiError), {"__module__": original.__module__})
+        _TRANSPORT_ERROR_TYPES[original] = combined
+    message = str(error)
+    try:
+        error.__class__ = combined
+    except TypeError:
+        return error
+    error.headers = None  # type: ignore[attr-defined]
+    error.status_code = None  # type: ignore[attr-defined]
+    error.body = message  # type: ignore[attr-defined]
+    return error
 
 
 def _retry_timeout(response: httpx.Response, retries: int) -> float:
@@ -565,7 +596,7 @@ class HttpClient:
             if isinstance(error, httpx.RemoteProtocolError) and not (
                 request_options is not None and request_options.get("retry_remote_protocol_errors", False)
             ):
-                raise
+                raise _as_api_error(error)
             if retries < max_retries:
                 time.sleep(_retry_timeout_from_retries(retries=retries))
                 return self.request(
@@ -583,7 +614,9 @@ class HttpClient:
                     omit=omit,
                     force_multipart=force_multipart,
                 )
-            raise
+            raise _as_api_error(error)
+        except (httpx.RequestError, httpx.InvalidURL) as error:
+            raise _as_api_error(error)
 
         if _should_retry(response=response):
             if retries < max_retries:
@@ -880,7 +913,7 @@ class AsyncHttpClient:
             if isinstance(error, httpx.RemoteProtocolError) and not (
                 request_options is not None and request_options.get("retry_remote_protocol_errors", False)
             ):
-                raise
+                raise _as_api_error(error)
             if retries < max_retries:
                 await asyncio.sleep(_retry_timeout_from_retries(retries=retries))
                 return await self.request(
@@ -898,7 +931,9 @@ class AsyncHttpClient:
                     omit=omit,
                     force_multipart=force_multipart,
                 )
-            raise
+            raise _as_api_error(error)
+        except (httpx.RequestError, httpx.InvalidURL) as error:
+            raise _as_api_error(error)
 
         if _should_retry(response=response):
             if retries < max_retries:
